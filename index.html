@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@
   <script>
     (() => {
       let theme = null;
-      try { theme = localStorage.getItem("haniel-theme-blackblue"); } catch {}
+      try { theme = localStorage.getItem("haniel-theme-v2"); } catch {}
       if (theme !== "light" && theme !== "dark") theme = "light";
       document.documentElement.dataset.theme = theme;
       document.documentElement.classList.add("build-boot");
@@ -210,32 +210,6 @@
     @media (min-width: 768px) and (max-height: 820px) { .hero-intro { top: calc(var(--nav-h) + 10px); } .hero-intro-top { margin-bottom: 12px; } .hero-intro-hello { margin-bottom: 6px; } .hero-intro-role { font-size: clamp(24px,2.3vw,34px); margin-bottom: 0; } .hero-intro-line { display: none; } }
     @media (min-width: 768px) and (max-height: 600px) { .hero-intro { display: none; } }
     @media (prefers-reduced-motion: reduce) { .hero-intro > * { transition: none; } }
-    /* GitHub contribution chart (home) */
-    .home-commits { padding: clamp(56px,7vw,96px) 0 clamp(20px,3vw,40px); background: var(--page-bg); --c0: #EBEDF0; --c1: #9BE9A8; --c2: #40C463; --c3: #30A14E; --c4: #216E39; }
-    :root[data-theme="dark"] .home-commits { --c0: #2C3550; --c1: #0E4429; --c2: #006D32; --c3: #26A641; --c4: #39D353; }
-    .commits-card { position: relative; padding: clamp(18px,3vw,32px); border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: var(--serif-shadow); }
-    .commits-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin: 0 0 26px; }
-    .commits-stats div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; }
-    .commits-stats dt { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-    .commits-stats dd { margin: 6px 0 0; font: 800 clamp(22px,2.4vw,30px)/1 "Archivo", sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-    .commits-stats dd small { margin-left: 4px; color: var(--muted); font: 600 12px "Instrument Sans", sans-serif; letter-spacing: 0; }
-    .commits-scroll { overflow-x: auto; scrollbar-width: thin; }
-    .commits-chart { --weeks: 53; display: grid; grid-template-columns: 30px repeat(var(--weeks), minmax(9px,1fr)); grid-template-rows: 18px repeat(7, auto); gap: 3px; min-width: 640px; }
-    .commits-month { grid-row: 1; color: var(--muted); font-size: 11px; white-space: nowrap; }
-    .commits-day { grid-column: 1; color: var(--muted); font-size: 10px; line-height: 1; align-self: center; }
-    .commits-cell { aspect-ratio: 1; border-radius: 3px; background: var(--c0); outline: 1px solid rgba(27,31,36,.06); outline-offset: -1px; opacity: 0; transform: scale(.3); transition: opacity .35s var(--ease-out), transform .45s cubic-bezier(.34,1.56,.64,1); transition-delay: calc(var(--w) * 14ms); }
-    .commits-cell[data-level="1"] { background: var(--c1); } .commits-cell[data-level="2"] { background: var(--c2); } .commits-cell[data-level="3"] { background: var(--c3); } .commits-cell[data-level="4"] { background: var(--c4); }
-    .commits-card.is-on .commits-cell { opacity: 1; transform: none; }
-    .commits-cell:hover { outline: 2px solid var(--page-text); outline-offset: 0; }
-    .commits-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; font-size: 12px; }
-    .commits-legend { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
-    .commits-legend i { width: 11px; height: 11px; border-radius: 3px; background: var(--c0); }
-    .commits-legend i[data-level="1"] { background: var(--c1); } .commits-legend i[data-level="2"] { background: var(--c2); } .commits-legend i[data-level="3"] { background: var(--c3); } .commits-legend i[data-level="4"] { background: var(--c4); }
-    .commits-legend i:first-of-type { margin-left: 4px; } .commits-legend i:last-of-type { margin-right: 4px; }
-    .commits-tip { position: absolute; z-index: 5; padding: 7px 10px; border-radius: 8px; color: #F2F5FA; background: #0B1119; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; transform: translate(-50%, calc(-100% - 8px)); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
-    .commits-empty { margin: 0; color: var(--muted); }
-    @media (max-width: 760px) { .commits-stats { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-    @media (prefers-reduced-motion: reduce) { .commits-cell { transition: none; opacity: 1; transform: none; } }
     /* Experience as a racing season */
     .season-header { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; max-width: 1160px; margin: 0 auto 46px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-glass); box-shadow: var(--serif-shadow); }
     .season-flag { width: 34px; height: 34px; fill: var(--page-text); stroke: var(--page-text); stroke-width: 1.6; }
@@ -629,6 +603,18 @@
     .project-card:hover .project-open { color: #07111d; background: #F3F7FC; transform: rotate(45deg); }
     .project-detail { position: fixed; z-index: 80; inset: 0; display: none; overflow: auto; padding: clamp(24px,6vw,80px); color: var(--paper); background: var(--ink); transform-origin: top left; }
     .project-detail.is-open { display: block; }
+    .project-detail { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    .detail-screenshots button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+    .detail-screenshots img { max-height: 78vh; object-fit: cover; object-position: center top; transition: transform .35s var(--ease-out), box-shadow .35s; }
+    .detail-screenshots button:hover img, .detail-screenshots button:focus-visible img { transform: translateY(-3px); box-shadow: 0 18px 40px -18px rgba(0,0,0,.6); }
+    .detail-screenshots figcaption { color: rgba(246,248,249,.7); line-height: 1.45; }
+    :root[data-theme="light"] .detail-screenshots figcaption { color: color-mix(in srgb, var(--paper) 72%, transparent); }
+    .detail-lightbox { position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; padding: clamp(16px,4vw,48px); background: rgba(5,6,8,.92); cursor: zoom-out; }
+    .detail-lightbox[hidden] { display: none; }
+    .detail-lightbox figure { display: grid; justify-items: center; gap: 12px; max-width: 100%; max-height: 100%; margin: 0; }
+    .detail-lightbox img { display: block; max-width: min(100%, 1400px); max-height: calc(100vh - 120px); width: auto; height: auto; border-radius: 10px; object-fit: contain; }
+    .detail-lightbox figcaption { max-width: 720px; color: #E9EAEC; font-size: 14px; line-height: 1.45; text-align: center; }
+    .detail-lightbox-close { position: absolute; top: 20px; right: 22px; display: grid; place-items: center; width: 45px; height: 45px; border: 1px solid rgba(246,248,249,.35); border-radius: 50%; color: #F6F8F9; background: rgba(16,24,38,.8); font-size: 24px; cursor: pointer; }
     .detail-close { position: fixed; z-index: 2; top: 24px; right: 26px; display: grid; place-items: center; width: 45px; height: 45px; border: 1px solid rgba(246,248,249,.35); border-radius: 50%; color: var(--paper); background: rgba(16,24,38,.8); font-size: 24px; cursor: pointer; }
     .detail-content { max-width: 920px; margin: min(10vh,90px) auto 50px; }
     .detail-art { height: clamp(180px,34vh,360px); margin-bottom: 36px; border-radius: 5px; background: linear-gradient(135deg,var(--blue),var(--blue-deep)); }
@@ -1030,8 +1016,8 @@
     :is(.home-section-heading, .slide-cards-heading, .page-heading, .work-heading) > p, .section-intro { text-wrap: pretty; }
 
     /* One card language across the site. */
-    :is(.stat-tile, .commits-card, .skill-category-card, .experience-card, .service-row, .project-card, .about-top, .contact-section),
-    :root[data-theme="dark"] :is(.stat-tile, .commits-card, .skill-category-card, .experience-card, .service-row, .project-card, .about-top, .contact-section) { border-color: var(--card-border); background: var(--card-bg); box-shadow: var(--card-shadow); }
+    :is(.stat-tile, .skill-category-card, .experience-card, .service-row, .project-card, .about-top, .contact-section),
+    :root[data-theme="dark"] :is(.stat-tile, .skill-category-card, .experience-card, .service-row, .project-card, .about-top, .contact-section) { border-color: var(--card-border); background: var(--card-bg); box-shadow: var(--card-shadow); }
     :is(.skill-category-card, .experience-card, .service-row, .about-top, .contact-section) { position: relative; }
     :is(.project-card, .skill-category-card, .experience-card, .service-row) { transition: transform .45s var(--ease-out), border-color .3s var(--ease-out), box-shadow .45s var(--ease-out); }
     :is(.project-card, .skill-category-card, .service-row):hover, .experience-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 38%, var(--card-border)); }
@@ -1058,7 +1044,7 @@
     .filter-button[aria-pressed="true"], .skills-filter-button[aria-pressed="true"] { color: #04101F; border-color: transparent; background: linear-gradient(180deg, #74B9FF, #3B8CF4); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 8px 20px -8px rgba(59,140,244,.7); }
 
     /* Telemetry details. */
-    :is(.stat-top, .process-num, .featured-number, .featured-side-number, .featured-category, .project-category, .race-strip, .season-title span, .season-stats dt, .commits-stats dt, .about-stat span, .contact-form label, .detail-columns h3) { font-family: var(--mono); }
+    :is(.stat-top, .process-num, .featured-number, .featured-side-number, .featured-category, .project-category, .race-strip, .season-title span, .season-stats dt, .about-stat span, .contact-form label, .detail-columns h3) { font-family: var(--mono); }
     .stat-value, .about-stat strong { background: linear-gradient(180deg, var(--page-text) 40%, color-mix(in srgb, var(--page-text) 55%, var(--title-tint)) 130%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .stat-tile--status .stat-value { -webkit-text-fill-color: currentColor; background: none; }
     .race-round { color: #FFFFFF; background: var(--racing); }
@@ -1089,13 +1075,9 @@
     .project-art.has-poster { background: #070A12; }
     .project-art .poster-head { padding-right: 54px; }
 
-    /* Loading skeleton while GitHub data arrives. */
-    .commits-chart:empty { min-height: 150px; border-radius: 12px; background: linear-gradient(90deg, rgba(150,175,215,.06) 25%, rgba(150,175,215,.15) 50%, rgba(150,175,215,.06) 75%) 0 0 / 200% 100%; animation: v5-shimmer 1.4s linear infinite; }
-    @keyframes v5-shimmer { to { background-position: -200% 0; } }
-
     /* The mobile story cards belong to phones only. */
     @media (prefers-reduced-motion: reduce) and (min-width: 768px) { .mobile-story { display: none; } }
-    @media (prefers-reduced-motion: reduce) { .commits-chart:empty, .poster-num, .poster-stripes { animation: none; transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .poster-num, .poster-stripes { animation: none; transition: none; } }
     @media (max-width: 767px) {
       .poster-title { font-size: clamp(28px,8vw,40px); }
       .poster-num { font-size: clamp(120px,36vw,200px); }
@@ -1126,7 +1108,6 @@
 
     /* Section auroras: soft light in two hues per section. */
     .home-stats { background: radial-gradient(55% 60% at 0% 0%, color-mix(in srgb, var(--h-blue) var(--aurora), transparent), transparent 70%), radial-gradient(45% 55% at 100% 40%, color-mix(in srgb, var(--h-violet) var(--aurora), transparent), transparent 70%), var(--page-bg); }
-    .home-commits { background: radial-gradient(50% 60% at 100% 30%, color-mix(in srgb, var(--h-green) var(--aurora), transparent), transparent 70%), var(--page-bg); }
     .slide-cards-section, :root[data-theme="dark"] .slide-cards-section { background: radial-gradient(50% 45% at 0% 20%, color-mix(in srgb, var(--h-violet) var(--aurora), transparent), transparent 70%), radial-gradient(45% 45% at 100% 85%, color-mix(in srgb, var(--h-teal) var(--aurora), transparent), transparent 70%), var(--page-bg); }
     .home-process { background: radial-gradient(45% 60% at 0% 60%, color-mix(in srgb, var(--h-teal) var(--aurora), transparent), transparent 70%), radial-gradient(40% 55% at 100% 30%, color-mix(in srgb, var(--h-amber) calc(var(--aurora) * .8), transparent), transparent 70%), var(--page-bg); }
     .experience-view, :root[data-theme="dark"] .experience-view { background: radial-gradient(50% 40% at 0% 15%, color-mix(in srgb, var(--h-blue) var(--aurora), transparent), transparent 70%), radial-gradient(45% 40% at 100% 60%, color-mix(in srgb, var(--h-violet) var(--aurora), transparent), transparent 70%), var(--page-bg); }
@@ -1224,6 +1205,9 @@
     .page-transition.is-venom .pt-venom { display: block; }
     .page-transition.is-venom .pt-svg { display: none; }
     .page-transition.is-venom .pt-title > span { text-shadow: 0 0 34px rgba(77,163,255,.38); }
+    /* Light theme: the fallback curtain is stone with dark type, so no dark sheet flashes between pages. */
+    :root[data-theme="light"] .pt-layer--ink { fill: var(--stone-hi); }
+    :root[data-theme="light"] .pt-label { color: var(--page-text); }
     /* ——— Project wheel: a poster-style title band over a fan of project cards that turns like a dial. ——— */
     section.home-projects { --wh-bg: #E8E7E3; --wh-ink: #131313; --wh-muted: #5E5E5A; --wh-line: rgba(19,19,19,.16); --wh-card-edge: rgba(255,255,255,.9); --wh-shadow: 0 30px 46px -24px rgba(28,26,22,.5); --wh-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23131313' stroke-opacity='.55'/%3E%3C/svg%3E"); padding: clamp(46px,6vw,84px) 0 clamp(40px,5vw,70px); color: var(--wh-ink); background: var(--wh-bg); }
     :root[data-theme="dark"] section.home-projects { --wh-bg: #0B0D12; --wh-ink: #F2F3F5; --wh-muted: #98A1B1; --wh-line: rgba(242,243,245,.14); --wh-card-edge: rgba(255,255,255,.1); --wh-shadow: 0 32px 54px -22px rgba(0,0,0,.85); --wh-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23F2F3F5' stroke-opacity='.45'/%3E%3C/svg%3E"); }
@@ -1549,7 +1533,7 @@
     :root[data-theme="light"] .mobile-menu { background: var(--ink-warm); color: var(--stone); }
 
     /* Rooms: one paper colour throughout, no cold aurora washes. */
-    :root[data-theme="light"] :is(main, .view, .main-view, .home-stats, .home-commits, .slide-cards-section, .home-process, .home-cta, .experience-view, .skills-view, .services-view, .contact-view, .about-view, .mobile-story) { background: var(--stone); }
+    :root[data-theme="light"] :is(main, .view, .main-view, .home-stats, .slide-cards-section, .home-process, .home-cta, .experience-view, .skills-view, .services-view, .contact-view, .about-view, .mobile-story) { background: var(--stone); }
     :root[data-theme="light"] .hero-stage { background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.55), transparent 52%), linear-gradient(180deg, #ECEBE7, #E8E7E3 70%); }
     :root[data-theme="light"] .hero-stage::before { opacity: .5; background: linear-gradient(90deg, transparent 0 12%, rgba(19,19,19,.07) 12.2% 12.3%, transparent 12.5% 87.5%, rgba(19,19,19,.06) 87.7% 87.8%, transparent 88%); }
 
@@ -1565,8 +1549,7 @@
     :root[data-theme="light"] :is(.hdr-btn, .theme-toggle, .cv-button) { border-color: rgba(19,19,19,.14); background: rgba(241,240,236,.7); color: var(--ink-warm); }
 
     /* Cards on paper: a shade lighter, hairline edge, soft shadow. */
-    :root[data-theme="light"] :is(.commits-card, .season-header, .experience-card, .skill-category-card, .service-intro, .mobile-story-card, .process-step) { border-color: rgba(19,19,19,.1); background: var(--stone-hi); }
-    :root[data-theme="light"] .home-commits { --c0: rgba(19,19,19,.06); --c1: #C8CFFF; --c2: #8E9EFF; --c3: #5570FF; --c4: #2B4BFF; }
+    :root[data-theme="light"] :is(.season-header, .experience-card, .skill-category-card, .service-intro, .mobile-story-card, .process-step) { border-color: rgba(19,19,19,.1); background: var(--stone-hi); }
     :root[data-theme="light"] :is(.skill-tag, .tech-chip, .project-tags span, .featured-stack span, .service-deliverables span, .marquee-item) { border-color: rgba(19,19,19,.14); background: rgba(19,19,19,.03); color: var(--ink-warm); }
     :root[data-theme="light"] :is(.filter-button, .skills-filter-button)[aria-pressed="true"] { color: #FFFFFF; border-color: var(--ink-warm); background: var(--ink-warm); box-shadow: none; }
 
@@ -1728,17 +1711,6 @@
           </div>
         </div>
       </section>
-      <section class="home-commits" aria-labelledby="home-commits-title">
-        <div class="page-wrap">
-          <header class="home-section-heading"><div><p class="eyebrow">GitHub activity</p><h2 id="home-commits-title">Commits on the board</h2></div><p data-commits-summary>Loading the last year of commits from GitHub…</p></header>
-          <div class="commits-card" data-commits>
-            <dl class="commits-stats" data-commits-stats></dl>
-            <div class="commits-scroll" data-commits-scroll><div class="commits-chart" data-commits-chart role="img" aria-label="GitHub contribution chart for the last year"></div></div>
-            <div class="commits-foot"><a class="text-link" data-commits-link href="https://github.com/Haniel17" target="_blank" rel="noreferrer">@Haniel17 on GitHub <i class="arrow">↗</i></a><div class="commits-legend" aria-hidden="true">Less<i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i>More</div></div>
-            <div class="commits-tip" data-commits-tip hidden></div>
-          </div>
-        </div>
-      </section>
       <section class="slide-cards-section" aria-labelledby="highlights-title">
         <div class="page-wrap">
           <header class="slide-cards-heading"><div><p class="eyebrow">A closer look</p><h2 id="highlights-title">Highlights</h2></div><p>A few notes on the work I do, the way I approach it and what I’m exploring next.</p></header>
@@ -1848,7 +1820,7 @@
       </div>
     </section>
   </main>
-  <div class="project-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true"><button type="button" class="detail-close" aria-label="Close project details">×</button><div class="detail-content"></div></div>
+  <div class="project-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true" data-lenis-prevent tabindex="-1"><button type="button" class="detail-close" aria-label="Close project details">×</button><div class="detail-content"></div><div class="detail-lightbox" hidden><button type="button" class="detail-lightbox-close" aria-label="Close photo">×</button><figure><img alt=""><figcaption></figcaption></figure></div></div>
   <footer class="site-footer page-wrap"><span>© <span data-year></span> Haniel Henry · Built with care and a little race-day energy.</span><a href="#main" data-route="main">Back to Main <i class="arrow">↑</i></a></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -1914,11 +1886,11 @@
       ],
       projects: [
         { featured: true, title: "Physioworks", oneLiner: "Website for a musculoskeletal and sports physiotherapy practice in Thrissur, Kerala.", category: "Web", link: "https://www.physioworkstcr.com", image: "assets/projects/physioworks.webp", overview: "A professional website for Jithesh V Nair, a musculoskeletal and sports physiotherapist. Eight pages cover his expertise, services, approach, patient resources, testimonials and qualifications from five countries. An interactive \u201cWhere does it hurt?\u201d picker helps patients find relevant care, and every page leads to booking by phone, WhatsApp or enquiry.", role: "Designed and built the site end to end: brand look, page structure, copy layout, the interactive pain-area picker, and search setup for local discovery.", stack: ["HTML", "CSS", "JavaScript", "Schema.org SEO"], results: "Live at physioworkstcr.com, giving the practice a clear, fast site that turns visitors into consultation bookings." },
-        { featured: true, title: "Smart MicroLab", oneLiner: "AI-powered biolab that tests blood samples with a custom photonic sensor.", category: "AI + Hardware", link: "", image: "", overview: "An automated blood-sample testing and diagnostic platform. A custom-made photonic sensor and a companion mobile app measure CRP, HbA1c and TSH levels.", role: "Co-designed the AI-powered biolab, the sensing pipeline and the mobile app.", stack: ["Python", "Machine learning", "Photonic sensor", "Mobile app"], results: "91% accuracy, and the Katpenter best project award (₹10,000) at Yukthi 2026." },
+        { featured: true, title: "Smart MicroLab", oneLiner: "AI-powered biolab that tests blood samples with a custom photonic sensor.", category: "AI + Hardware", link: "", image: "assets/projects/smart-microlab-cover.jpg", imagePosition: "50% 22%", screenshots: [{ src: "assets/projects/smart-microlab-award.jpg", caption: "Katpenter Project Excellence Award 2026, Track 3: Ajith Varghese T. H., Haniel Henry and Shalvin Shabu, supervised by Mr. Jithin K. C.", width: 1200, height: 1200 }, { src: "assets/projects/smart-microlab-demo.jpg", caption: "Walking visitors through the prototype at Yukthi 2026.", width: 975, height: 1300 }, { src: "assets/projects/smart-microlab-poster.jpg", caption: "The project poster: objectives, methodology, results and architecture.", width: 843, height: 1500 }, { src: "assets/projects/smart-microlab-testing.jpg", caption: "Collecting a fingertip blood sample during a live demo.", width: 731, height: 1300 }], overview: "An automated blood-sample testing and diagnostic platform. A custom-made photonic sensor and a companion mobile app measure CRP, HbA1c and TSH levels.", role: "Co-designed the AI-powered biolab, the sensing pipeline and the mobile app.", stack: ["Python", "Machine learning", "Photonic sensor", "Mobile app"], results: "91% accuracy, and the Katpenter best project award (₹10,000) at Yukthi 2026." },
         { featured: true, title: "PrepHub", oneLiner: "Exam-prep site with syllabus notes, a chatbot and a voice notes maker.", category: "Web", link: "https://github.com/Haniel17/PrepHub", image: "assets/projects/prephub-home.jpg", screenshots: [{ src: "assets/projects/prephub-notes.jpg", caption: "Finding notes by department, semester, subject and module" }, { src: "assets/projects/prephub-tools.jpg", caption: "Recording and downloading notes with the Note Taker" }], overview: "A website that brings syllabus notes together with a Dialogflow chatbot and a voice-automated notes maker to help students prepare for exams.", role: "Built the website, chatbot integration and voice notes feature.", stack: ["JavaScript", "Dialogflow", "HTML/CSS"], results: "One place for notes, questions and revision." },
         { title: "Water Beacons", oneLiner: "A Flutter SOS app for the Water Beacons LoRa mesh project.", category: "IoT", link: "https://github.com/Haniel17/Water-Beacon", image: "assets/projects/water-beacons.jpg", screenshots: [{ src: "assets/projects/water-beacons-launch.jpg", caption: "The Beacon launch screen with the team’s original logo.", width: 585, height: 1170 }, { src: "assets/projects/water-beacons-sos.jpg", caption: "The SOS button starts a scan for nearby Bluetooth devices.", width: 585, height: 1170 }], overview: "Water Beacons explores emergency messaging during blackouts. Its companion app scans for nearby Bluetooth Low Energy devices and lets a user send a message with their phone’s coordinates to a connected beacon.", role: "Designed the app and the LoRa mesh communication model.", stack: ["Flutter", "Dart", "Bluetooth Low Energy", "LoRa"], results: "The app includes device discovery, location sharing and local notifications for incoming beacon alerts." },
         { title: "GenCell", oneLiner: "Regenerative energy model that charges its own primary battery.", category: "Engineering", link: "", image: "", overview: "A hardware model that regenerates energy to charge the primary battery, designed in SolidWorks and built with automobile dynamos and starter motors.", role: "Design and build of the regenerative model.", stack: ["SolidWorks", "Dynamos", "Electronics"], results: "3rd prize at the ISWK STEM League." },
-        { title: "MBMR Auto", oneLiner: "Client website for a car and truck parts supplier in North York, Toronto.", category: "Web", link: "https://www.mbmrauto.ca", image: "assets/projects/mbmr-auto.jpg", overview: "A simple website for MBMR Auto’s parts counter. Customers can browse the types of parts on offer, request a quote and find the pickup location.", role: "Built the website for MBMR Auto as a client project.", stack: ["HTML", "CSS", "JavaScript"], results: "Customers can use the live site to contact the parts counter before visiting." }
+        { featured: true, title: "MBMR Auto", oneLiner: "Client website for a car and truck parts supplier in North York, Toronto.", category: "Web", link: "https://www.mbmrauto.ca", image: "assets/projects/mbmr-auto.jpg", overview: "A simple website for MBMR Auto’s parts counter. Customers can browse the types of parts on offer, request a quote and find the pickup location.", role: "Built the website for MBMR Auto as a client project.", stack: ["HTML", "CSS", "JavaScript"], results: "Customers can use the live site to contact the parts counter before visiting." }
       ],
       home: {
         availability: "Open to new projects",
@@ -1978,6 +1950,10 @@
       let lastMobile = window.matchMedia("(max-width: 767px)").matches;
       let themeRevealing = false;
 
+      // Optional per-project focal point for cover photos (cards crop from the top-left by default).
+
+      const coverPos = project => project.imagePosition ? ` style="object-position:${esc(project.imagePosition)}"` : "";
+
       const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
       const tools = () => [...PROFILE.skills.tools, ...PROFILE.skills.strengths].filter((item, index, list) => item && list.indexOf(item) === index);
       const counts = { projects: PROFILE.projects.length, experience: PROFILE.experience.length, skills: tools().length };
@@ -2010,7 +1986,7 @@
 
       function setTheme(theme) {
         root.dataset.theme = theme === "dark" ? "dark" : "light";
-        try { localStorage.setItem("haniel-theme-blackblue", root.dataset.theme); } catch {}
+        try { localStorage.setItem("haniel-theme-v2", root.dataset.theme); } catch {}
         syncThemeControl();
       }
 
@@ -2119,8 +2095,6 @@
         });
       }
 
-      // GitHub contribution chart: the familiar green grid, rebuilt from public contribution data for the profile
-      // in PROFILE.contact.github, with streak stats, month labels and a hover tooltip. Cached for the session.
       // Hero intro: role, availability and a live local clock, filled from PROFILE and shown once the loader is done.
       function setupHeroIntro() {
         const intro = document.querySelector("[data-hero-intro]");
@@ -2135,76 +2109,6 @@
         tick(); setInterval(tick, 15000);
         const reveal = () => { if (introFinished) intro.classList.add("is-in"); else requestAnimationFrame(reveal); };
         reveal();
-      }
-      function setupCommitChart() {
-        const card = document.querySelector("[data-commits]");
-        const user = (PROFILE.contact.github.match(/github\.com\/([^/?#]+)/i) || [])[1];
-        if (!card || !user) return;
-        const chart = card.querySelector("[data-commits-chart]"), tip = card.querySelector("[data-commits-tip]"), scroller = card.querySelector("[data-commits-scroll]");
-        const summary = document.querySelector("[data-commits-summary]"), stats = card.querySelector("[data-commits-stats]");
-        card.querySelector("[data-commits-link]").href = `https://github.com/${user}`;
-        card.querySelector("[data-commits-link]").firstChild.textContent = `@${user} on GitHub `;
-        const cacheKey = `gh-contrib-${user}`;
-        const load = async () => {
-          try { const cached = sessionStorage.getItem(cacheKey); if (cached) return JSON.parse(cached); } catch {}
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 9000);
-          const response = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(user)}?y=last`, { signal: controller.signal }).finally(() => clearTimeout(timer));
-          if (!response.ok) throw new Error(`GitHub data ${response.status}`);
-          const data = await response.json();
-          try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch {}
-          return data;
-        };
-        const day = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-        const month = new Intl.DateTimeFormat(undefined, { month: "short" });
-        load().then(data => {
-          const days = (data.contributions || []).map(item => ({ ...item, at: new Date(`${item.date}T00:00:00`) }));
-          if (!days.length) throw new Error("No contribution data");
-          const lead = days[0].at.getDay(), weeks = Math.ceil((lead + days.length) / 7);
-          chart.style.setProperty("--weeks", weeks);
-          let html = ["Mon", "Wed", "Fri"].map((label, i) => `<span class="commits-day" style="grid-row:${3 + i * 2}">${label}</span>`).join("");
-          let lastMonth = -1, lastLabelWeek = -9;
-          days.forEach((item, index) => {
-            const slot = lead + index, week = Math.floor(slot / 7), weekday = slot % 7;
-            if (weekday === 0 || index === 0) {
-              const m = item.at.getMonth();
-              // Skip a label that would collide with the previous one (a month with only a sliver of a column).
-              if (m !== lastMonth && week < weeks - 1) { if (week - lastLabelWeek >= 3) { html += `<span class="commits-month" style="grid-column:${week + 2}">${month.format(item.at)}</span>`; lastLabelWeek = week; } lastMonth = m; }
-            }
-            html += `<i class="commits-cell" data-level="${item.level}" data-count="${item.count}" data-date="${item.date}" style="grid-column:${week + 2};grid-row:${weekday + 2};--w:${week}"></i>`;
-          });
-          chart.innerHTML = html;
-          // Stats: total, longest and current streaks, best day.
-          const total = data.total ? Object.values(data.total).reduce((a, b) => a + b, 0) : days.reduce((sum, d) => sum + d.count, 0);
-          let longest = 0, run = 0;
-          days.forEach(d => { run = d.count ? run + 1 : 0; longest = Math.max(longest, run); });
-          let current = 0;
-          for (let i = days.length - 1; i >= 0; i--) { if (days[i].count) current++; else if (i < days.length - 1) break; }
-          const best = days.reduce((a, b) => (b.count > a.count ? b : a), days[0]);
-          stats.innerHTML = [["Contributions", total, "last year"], ["Longest streak", longest, longest === 1 ? "day" : "days"], ["Current streak", current, current === 1 ? "day" : "days"], ["Best day", best.count, best.count ? new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(best.at) : ""]].map(([label, value, unit]) => `<div><dt>${label}</dt><dd>${value}<small>${esc(unit)}</small></dd></div>`).join("");
-          summary.textContent = `${total} contributions in the last year, pulled live from GitHub.`;
-          chart.setAttribute("aria-label", `GitHub contribution chart: ${total} contributions in the last year, longest streak ${longest} days.`);
-          scroller.scrollLeft = scroller.scrollWidth;
-          // The chart changes the page height after scroll animations were measured; re-measure them.
-          if (hasGSAP) requestAnimationFrame(() => ScrollTrigger.refresh());
-          if (reducedMotion || !("IntersectionObserver" in window)) card.classList.add("is-on");
-          else new IntersectionObserver((entries, observer) => entries.forEach(entry => { if (entry.isIntersecting) { card.classList.add("is-on"); observer.disconnect(); } }), { threshold: .25 }).observe(card);
-        }).catch(() => {
-          summary.textContent = "See the full contribution history on GitHub.";
-          chart.outerHTML = `<p class="commits-empty">The live chart couldn’t load right now. <a class="text-link" href="https://github.com/${user}" target="_blank" rel="noreferrer">Open GitHub <i class="arrow">↗</i></a></p>`;
-          card.classList.add("is-on");
-        });
-        // One tooltip for every cell.
-        chart.addEventListener("pointerover", event => {
-          const cell = event.target.closest(".commits-cell");
-          if (!cell) { tip.hidden = true; return; }
-          const count = Number(cell.dataset.count), box = cell.getBoundingClientRect(), host = card.getBoundingClientRect();
-          tip.textContent = `${count ? count : "No"} contribution${count === 1 ? "" : "s"} on ${day.format(new Date(`${cell.dataset.date}T00:00:00`))}`;
-          tip.style.left = `${box.left - host.left + box.width / 2}px`;
-          tip.style.top = `${box.top - host.top}px`;
-          tip.hidden = false;
-        });
-        chart.addEventListener("pointerleave", () => { tip.hidden = true; });
       }
       function renderHomeExtras() {
         const home = PROFILE.home;
@@ -2347,12 +2251,12 @@
       function renderProjects() {
         const categories = [...new Set(PROFILE.projects.map(project => project.category))];
         document.querySelector(".filter-list").innerHTML = [`All`, ...categories].map((category, index) => `<button class="filter-button" type="button" data-filter="${esc(category)}" aria-pressed="${index === 0}">${esc(category)}</button>`).join("");
-        projectGrid.innerHTML = PROFILE.projects.map((project, index) => `<button class="project-card" type="button" data-project="${index}" data-category="${esc(project.category)}" aria-label="Open project: ${esc(project.title)}"><span class="project-art${project.image ? " has-image" : " has-poster"}" aria-hidden="true">${project.image ? `<img class="project-thumbnail" data-pixel-image src="${esc(project.image)}" alt="">` : projectPoster(project, index)}</span><span class="project-overlay"><span class="project-category">${esc(project.category)}</span><span class="project-title">${esc(project.title)}</span><span class="project-oneliner">${esc(project.oneLiner)}</span><span class="project-tags">${project.stack.slice(0,3).map(tag => `<span>${esc(tag)}</span>`).join("")}</span></span><span class="project-open" aria-hidden="true">↗</span></button>`).join("");
+        projectGrid.innerHTML = PROFILE.projects.map((project, index) => `<button class="project-card" type="button" data-project="${index}" data-category="${esc(project.category)}" aria-label="Open project: ${esc(project.title)}"><span class="project-art${project.image ? " has-image" : " has-poster"}" aria-hidden="true">${project.image ? `<img class="project-thumbnail" data-pixel-image src="${esc(project.image)}"${coverPos(project)} alt="">` : projectPoster(project, index)}</span><span class="project-overlay"><span class="project-category">${esc(project.category)}</span><span class="project-title">${esc(project.title)}</span><span class="project-oneliner">${esc(project.oneLiner)}</span><span class="project-tags">${project.stack.slice(0,3).map(tag => `<span>${esc(tag)}</span>`).join("")}</span></span><span class="project-open" aria-hidden="true">↗</span></button>`).join("");
         renderFeaturedProjects();
       }
 
       function featuredSlideMarkup(project, index) {
-        const image = project.image ? `<img class="featured-image" src="${esc(project.image)}" alt="${esc(project.title)} project preview">` : projectPoster(project, index);
+        const image = project.image ? `<img class="featured-image" src="${esc(project.image)}"${coverPos(project)} alt="${esc(project.title)} project preview">` : projectPoster(project, index);
         const number = String(index + 1).padStart(2,"0");
         const hue = (posterColours[project.category] || ["#2F7BFF"])[0];
         return `<article class="featured-slide" id="featured-project-${index}" data-feature-index="${index}" aria-labelledby="featured-project-title-${index}" aria-hidden="true" style="--hue:${hue}"><span class="featured-glare" aria-hidden="true"></span><div class="featured-art${project.image ? " has-image" : " has-poster"}">${image}</div><div class="featured-copy"><p class="featured-category"><span class="featured-number">${number}</span>${esc(project.category)} · Case study</p><h3 id="featured-project-title-${index}" data-echo="${esc(project.title)}"><span class="ft-bar" aria-hidden="true"></span><span class="ft-text">${esc(project.title)}</span></h3><p class="featured-description">${esc(project.oneLiner)}</p><div class="featured-result"><span class="featured-result-label">Outcome</span><p>${esc(project.results)}</p></div><div class="featured-stack">${project.stack.slice(0,3).map(item => `<span>${esc(item)}</span>`).join("")}</div><button class="featured-read" type="button" data-project="${PROFILE.projects.indexOf(project)}" aria-label="Read case study: ${esc(project.title)}">Read case study <span aria-hidden="true">↗</span></button></div></article>`;
@@ -2446,7 +2350,7 @@
           step = count < 2 ? 90 : 360 / slots;
           deck.innerHTML = Array.from({ length: slots }, (_, slot) => {
             const index = slot % count, project = projects[index];
-            const art = project.image ? `<img src="${esc(project.image)}" alt="" loading="lazy" decoding="async" draggable="false">` : projectPoster(project, index);
+            const art = project.image ? `<img src="${esc(project.image)}"${coverPos(project)} alt="" loading="lazy" decoding="async" draggable="false">` : projectPoster(project, index);
             return `<button class="wheel-card" type="button" tabindex="-1" data-slot="${slot}" data-feature="${index}" data-project="${PROFILE.projects.indexOf(project)}"><span class="wheel-face">${art}</span></button>`;
           }).join("");
           cards = [...deck.children].map(el => ({ el, face: el.firstElementChild, slot: Number(el.dataset.slot), hover: 0, hidden: false }));
@@ -3225,8 +3129,8 @@
         tl.to(stage, { "--hs": 1, duration: 1 }, 0);
         if (tl.scrollTrigger) pageTriggers.push(tl.scrollTrigger);
       }
-      // Section reveals: each heading's label, title and note rise into place in turn; the commits board and
-      // the footer follow. fromTo with explicit end states, so a reveal cut short by a route change never sticks.
+      // Section reveals: each heading's label, title and note rise into place in turn; the footer
+      // follows. fromTo with explicit end states, so a reveal cut short by a route change never sticks.
       function riseIn(targets, trigger, options = {}) {
         const list = [...targets].filter(Boolean);
         if (!list.length) return;
@@ -3239,8 +3143,6 @@
         });
         const projectsHeading = document.querySelector("#view-main .home-projects-heading");
         if (projectsHeading) riseIn(projectsHeading.children, projectsHeading);
-        const commits = document.querySelector("#view-main .commits-card");
-        if (commits) riseIn([commits], commits, { y: 70, duration: 1.3, start: "top 90%" });
       }
       function setupFooterReveal() {
         const footer = document.querySelector(".site-footer");
@@ -3751,11 +3653,11 @@ void main() {
   col += veins * pulse * vec3(0.22, 0.5, 1.0) * 0.45;
   col += rim * vec3(0.10, 0.30, 0.95) * 0.55;
   if (uTone > 0.5) {
-    // Anti-venom (switching to light): a pearly white body, deep-blue veins and a cool glowing rim.
-    vec3 pearl = vec3(0.80, 0.84, 0.90) + diff * vec3(0.16, 0.15, 0.13) - (1.0 - diff) * vec3(0.10, 0.09, 0.06);
-    pearl += spec * vec3(0.55);
-    pearl = mix(pearl, vec3(0.16, 0.42, 1.0), clamp(veins * pulse * 0.85, 0.0, 1.0));
-    pearl = mix(pearl, vec3(0.30, 0.62, 1.0), rim * 0.65);
+    // Anti-venom (light theme): a warm stone body that matches the light page, accent-blue veins and rim.
+    vec3 pearl = vec3(0.85, 0.845, 0.83) + diff * vec3(0.11, 0.11, 0.105) - (1.0 - diff) * vec3(0.07, 0.07, 0.065);
+    pearl += spec * vec3(0.45);
+    pearl = mix(pearl, vec3(0.17, 0.29, 1.0), clamp(veins * pulse * 0.7, 0.0, 1.0));
+    pearl = mix(pearl, vec3(0.30, 0.45, 1.0), rim * 0.6);
     col = pearl;
   }
   gl_FragColor = vec4(col * cover, cover);
@@ -3902,6 +3804,7 @@ void main() {
         return runVenomWave({
           x: recent ? lastPointer.x : window.innerWidth / 2,
           y: recent ? lastPointer.y : window.innerHeight / 2,
+          tone: document.documentElement.dataset.theme === "light" ? 1 : 0,
           update: () => { transitionRevealing = true; activatePage(route, true); },
           onReady: () => revealPage(route),
           onDone: () => { isTransitioning = false; transitionRevealing = false; ScrollTrigger.refresh(); }
@@ -3919,9 +3822,11 @@ void main() {
         gsap.set([ptIndex, ptTitle], { yPercent: 110 });
         gsap.set(ptBar, { scaleX: 0, transformOrigin: "left center" });
         const s = venom.state;
+        s.tone = document.documentElement.dataset.theme === "light" ? 1 : 0;
         const tl = gsap.timeline({ onUpdate: venom.draw, onComplete: () => {
           isTransitioning = false;
           transitionRevealing = false;
+          s.tone = 0;
           venom.clear();
           pageTransition.classList.remove("is-active", "is-venom");
           ScrollTrigger.refresh();
@@ -3989,19 +3894,29 @@ void main() {
       });
       function detailMarkup(project) {
         const link = /^https?:\/\//i.test(project.link) ? `<a class="primary-button" href="${esc(project.link)}" target="_blank" rel="noreferrer">Visit project <i class="arrow">↗</i></a>` : "";
-        const screenshots = project.screenshots?.map(({src, caption, width = 1280, height = 800}) => `<figure><img src="${esc(src)}" alt="${esc(caption)}" width="${width}" height="${height}" loading="lazy"><figcaption>${esc(caption)}</figcaption></figure>`).join("") || "";
-        return `<div class="detail-art" aria-hidden="true">${project.image ? `<img src="${esc(project.image)}" alt="">` : projectPoster(project, PROFILE.projects.indexOf(project))}</div><p class="eyebrow">${esc(project.category)}</p><h2 id="detail-title">${esc(project.title)}</h2><p class="detail-overview">${esc(project.overview)}</p><div class="detail-columns"><div><h3>My role</h3><p>${esc(project.role)}</p></div><div><h3>Stack</h3><p>${project.stack.map(esc).join(" · ")}</p></div><div><h3>Result</h3><p>${esc(project.results)}</p></div></div><div class="detail-links">${link}</div>${screenshots ? `<div class="detail-screenshots">${screenshots}</div>` : ""}`;
+        const screenshots = project.screenshots?.map(({src, caption, width = 1280, height = 800}) => `<figure><button type="button" data-detail-photo aria-label="View photo full size: ${esc(caption)}"><img src="${esc(src)}" alt="${esc(caption)}" width="${width}" height="${height}" loading="lazy"></button><figcaption>${esc(caption)}</figcaption></figure>`).join("") || "";
+        return `<div class="detail-art" aria-hidden="true">${project.image ? `<img src="${esc(project.image)}"${coverPos(project)} alt="">` : projectPoster(project, PROFILE.projects.indexOf(project))}</div><p class="eyebrow">${esc(project.category)}</p><h2 id="detail-title">${esc(project.title)}</h2><p class="detail-overview">${esc(project.overview)}</p><div class="detail-columns"><div><h3>My role</h3><p>${esc(project.role)}</p></div><div><h3>Stack</h3><p>${project.stack.map(esc).join(" · ")}</p></div><div><h3>Result</h3><p>${esc(project.results)}</p></div></div><div class="detail-links">${link}</div>${screenshots ? `<div class="detail-screenshots">${screenshots}</div>` : ""}`;
+      }
+      const lightbox = detail.querySelector(".detail-lightbox");
+      let lastPhotoButton = null;
+      function closePhoto() {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        lightbox.querySelector("img").removeAttribute("src");
+        lastPhotoButton?.focus({ preventScroll: true });
+        lastPhotoButton = null;
       }
       function openProject(card) {
         const project=PROFILE.projects[Number(card.dataset.project)]; if(!project) return;
-        activeProject=card; detail.querySelector(".detail-content").innerHTML=detailMarkup(project); setupInteractiveHoverButtons(detail); detail.style.display="block"; detail.setAttribute("aria-hidden","false"); detail.classList.add("is-open"); document.body.style.overflow="hidden";
+        activeProject=card; detail.querySelector(".detail-content").innerHTML=detailMarkup(project); closePhoto(); detail.scrollTop=0; if(lenis) lenis.stop(); setupInteractiveHoverButtons(detail); detail.style.display="block"; detail.setAttribute("aria-hidden","false"); detail.classList.add("is-open"); document.body.style.overflow="hidden";
         const rect=card.getBoundingClientRect();
         if(reducedMotion){ gsap.set(detail,{clearProps:"transform"}); detail.querySelector(".detail-close").focus(); return; }
         gsap.fromTo(detail,{x:rect.left,y:rect.top,scaleX:rect.width/window.innerWidth,scaleY:rect.height/window.innerHeight,borderRadius:"4px"},{x:0,y:0,scaleX:1,scaleY:1,borderRadius:"0px",duration:.72,ease:"power4.out",onComplete:()=>{gsap.set(detail,{clearProps:"transform,borderRadius"});detail.querySelector(".detail-close").focus();}});
       }
       function closeProject() {
         if(!detail.classList.contains("is-open")) return;
-        const card=activeProject; detail.classList.remove("is-open"); detail.setAttribute("aria-hidden","true"); document.body.style.overflow="";
+        if(!lightbox.hidden){ closePhoto(); return; }
+        const card=activeProject; detail.classList.remove("is-open"); detail.setAttribute("aria-hidden","true"); document.body.style.overflow=""; if(lenis) lenis.start();
         if(!reducedMotion&&card&&card.isConnected){ const rect=card.getBoundingClientRect(); gsap.fromTo(detail,{x:0,y:0,scaleX:1,scaleY:1},{x:rect.left,y:rect.top,scaleX:rect.width/window.innerWidth,scaleY:rect.height/window.innerHeight,duration:.48,ease:"power3.in",onComplete:()=>{detail.style.display="none";gsap.set(detail,{clearProps:"transform"});card.focus();}}); }
         else { detail.style.display="none"; gsap.set(detail,{clearProps:"transform"}); if(card?.isConnected)card.focus(); }
         activeProject=null;
@@ -4026,6 +3941,15 @@ void main() {
       });
       detail.querySelector(".detail-close").addEventListener("click",closeProject);
       detail.addEventListener("click",event=>{ if(event.target===detail) closeProject(); });
+      // Full-size photo viewer inside the project page.
+      detail.querySelector(".detail-content").addEventListener("click",event=>{
+        const button=event.target.closest("[data-detail-photo]"); if(!button) return;
+        const img=button.querySelector("img");
+        lightbox.querySelector("img").src=img.currentSrc||img.src; lightbox.querySelector("img").alt=img.alt;
+        lightbox.querySelector("figcaption").textContent=button.closest("figure")?.querySelector("figcaption")?.textContent||"";
+        lastPhotoButton=button; lightbox.hidden=false; lightbox.querySelector(".detail-lightbox-close").focus();
+      });
+      lightbox.addEventListener("click",()=>closePhoto());
 
       document.querySelector(".contact-form").addEventListener("submit",event=>{
         event.preventDefault(); const form=event.currentTarget; const feedback=form.querySelector(".form-feedback");
@@ -4783,7 +4707,7 @@ void main() {
       document.addEventListener("visibilitychange",() => { syncHeroVideo(); syncAmbientVideo(); });
       if (reducedMotion) showHeroStill();
       if (!reducedMotion && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
-        const glowCards = ".stat-tile, .commits-card, .skill-category-card, .experience-card, .service-row, .project-card, .about-top, .contact-section, .slide-card, .cta-panel";
+        const glowCards = ".stat-tile, .skill-category-card, .experience-card, .service-row, .project-card, .about-top, .contact-section, .slide-card, .cta-panel";
         let glowFrame = 0, glowEvent = null;
         document.addEventListener("pointermove", event => {
           glowEvent = event;
@@ -4808,7 +4732,7 @@ void main() {
         const sleeper = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute("data-offscreen", !entry.isIntersecting)), { rootMargin: "240px 0px" });
         document.querySelectorAll("[data-view] section, .site-footer").forEach(section => sleeper.observe(section));
       }
-      renderProfile(); setupProjectBackgroundVideo(); setupInteractiveHoverButtons(); setupLenis(); setupDockNav(); setupCommitChart(); setupHeroIntro(); setupNameCircuit(); setupFeaturedInteractions(); setupF1Car();
+      renderProfile(); setupProjectBackgroundVideo(); setupInteractiveHoverButtons(); setupLenis(); setupDockNav(); setupHeroIntro(); setupNameCircuit(); setupFeaturedInteractions(); setupF1Car();
       const initialRoute = (location.hash || "#main").slice(1);
       if (!routes.includes(initialRoute) || initialRoute === "main") prepareHeroVideo();
       setAvatarSources().then(()=>{
