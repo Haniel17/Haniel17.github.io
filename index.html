@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070B12">
+  <meta name="theme-color" content="#E8E7E3">
   <meta name="description" content="Haniel Henry: AI and data science developer from Kerala. Projects, experience and ways to work together.">
   <!-- Link previews (LinkedIn, WhatsApp, X…): absolute URLs to the live site. -->
   <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
     (() => {
       let theme = null;
       try { theme = localStorage.getItem("haniel-theme-blackblue"); } catch {}
-      if (theme !== "light" && theme !== "dark") theme = "dark";
+      if (theme !== "light" && theme !== "dark") theme = "light";
       document.documentElement.dataset.theme = theme;
       document.documentElement.classList.add("build-boot");
       // Release the blank canvas if an external dependency stalls during startup.
@@ -1218,32 +1218,7 @@
     .about-stats .about-stat strong { background-image: linear-gradient(180deg, var(--page-text) 30%, color-mix(in srgb, var(--page-text) 30%, var(--hue)) 120%); }
     .about-stats .about-stat span { color: var(--hue); }
 
-    /* Collaborative build: designer cursors, selection frames, handles and live size labels. */
     html.build-boot body { opacity: 0; }
-    [data-build="pending"] { opacity: 0 !important; pointer-events: none !important; }
-    [data-build="building"] { clip-path: var(--build-mask, inset(0 100% 100% 0)) !important; }
-    .build-skip { position: fixed; z-index: 101; right: 12px; bottom: 12px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 20px; color: var(--page-text); background: var(--page-bg); font: 500 11px/1.3 "Instrument Sans", sans-serif; cursor: pointer; }
-    .build-skip[hidden] { display: none; }
-    @media (max-width: 767px) {
-      .build-skip { top: calc(100svh - 44px - env(safe-area-inset-bottom)); bottom: auto; left: 12px; right: auto; }
-    }
-    .collab-layer { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; contain: strict; }
-    .collab-cursor { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity .35s var(--ease-out); will-change: transform; }
-    .collab-cursor.is-on { opacity: 1; }
-    .collab-cursor svg { display: block; margin: -1.6px 0 0 -1.6px; overflow: visible; fill: var(--c); stroke: #FFFFFF; stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); transform-origin: 1.6px 1.6px; transition: transform .14s var(--ease-out); }
-    .collab-cursor.is-pressing svg { transform: scale(.82); }
-    .collab-name { position: absolute; top: 12px; left: 9px; padding: 2px 5px 3px; border-radius: 3px 8px 8px 8px; color: #FFFFFF; background: var(--c); font: 600 11px/1.2 "Instrument Sans", sans-serif; letter-spacing: .01em; white-space: nowrap; box-shadow: 0 6px 14px -6px rgba(0,0,0,.45); }
-    .collab-frame { position: absolute; top: 0; left: 0; border: 1.5px solid var(--c); opacity: 0; transition: opacity .18s var(--ease-out); will-change: transform, width, height; }
-    .collab-frame.is-on { opacity: 1; }
-    .collab-frame.is-out { opacity: 0; transition-duration: .34s; }
-    .collab-frame i { position: absolute; width: 8px; height: 8px; border: 1.5px solid var(--c); border-radius: 1.5px; background: #FFFFFF; }
-    .collab-frame i:nth-of-type(1) { top: -5px; left: -5px; }
-    .collab-frame i:nth-of-type(2) { top: -5px; right: -5px; }
-    .collab-frame i:nth-of-type(3) { bottom: -5px; left: -5px; }
-    .collab-frame i:nth-of-type(4) { right: -5px; bottom: -5px; }
-    .collab-tag { position: absolute; bottom: calc(100% + 6px); left: -1.5px; color: var(--c); font: 600 11px/1 "Instrument Sans", sans-serif; white-space: nowrap; }
-    .collab-size { position: absolute; top: calc(100% + 8px); left: 50%; padding: 3px 6px; border-radius: 4px; color: #FFFFFF; background: var(--c); font: 600 10px/1.2 var(--mono); white-space: nowrap; transform: translateX(-50%); }
-    @media (prefers-reduced-motion: reduce) { .collab-layer { display: none; } [data-build="pending"] { clip-path: none; } }
     /* Venom transition canvas (WebGL); the SVG curtains stay as the fallback. */
     .pt-venom { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
     .page-transition.is-venom .pt-venom { display: block; }
@@ -1539,6 +1514,137 @@
     @keyframes hl-glow { 0%, 100% { transform: scale(.82); opacity: .55; } 50% { transform: scale(1.12); opacity: 1; } }
     [data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }
     @media (prefers-reduced-motion: reduce) { .rev-lights i::after, .hl-medal-glow { animation: none !important; } }
+    /* Hero scroll-out depth: the figure eases back and the name rises slower than the page. */
+    .hero-stage { --hs: 0; }
+    #view-main .hero-stage .character { scale: calc(1 - var(--hs) * .07); translate: 0 calc(var(--hs) * 7vh); }
+    #view-main .hero-stage :is(.hero-name, .name-circuit) { translate: 0 calc(var(--hs) * -12vh); }
+    @media (prefers-reduced-motion: reduce) { #view-main .hero-stage .character, #view-main .hero-stage :is(.hero-name, .name-circuit) { scale: none; translate: none; } }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       Light mode, in the palette of the projects carousel: warm grey paper
+       (#E8E7E3), ink-black type, hairline rules, black pill buttons, and
+       one electric blue (#2B4BFF) for what is current. Panels that were
+       navy become warm ink so nothing reads cold. Dark mode is untouched.
+       ═══════════════════════════════════════════════════════════════════ */
+    :root[data-theme="light"] {
+      --stone: #E8E7E3; --stone-hi: #F1F0EC; --stone-lo: #DDDCD7; --ink-warm: #141413; --ink-panel: #171716;
+      --page-bg: #E8E7E3; --paper: #E8E7E3; --page-text: #131313; --ink: #131313;
+      --surface: #F1F0EC; --surface-glass: rgba(232,231,227,.86); --mist: #DDDCD7;
+      --muted: #5E5E5A; --text-muted: #5E5E5A; --line: rgba(19,19,19,.14);
+      --blue: #2B4BFF; --accent: #2B4BFF; --blue-deep: #1E38D8; --blue-text: #2B4BFF; --nav-active: #131313;
+      --tag-bg: rgba(19,19,19,.05); --theme-border: rgba(19,19,19,.1); --theme-panel: rgba(19,19,19,.03);
+      --card-bg: #F1F0EC; --card-border: rgba(19,19,19,.1);
+      --card-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 2px rgba(19,19,19,.04), 0 22px 44px -30px rgba(19,19,19,.32);
+      --serif-shadow: 0 18px 50px -24px rgba(19,19,19,.22);
+      --edge-glow: rgba(43,75,255,.45); --title-tint: #131313; --aurora: 0%;
+      --nc-asphalt: rgba(19,19,19,.055); --nc-edge: rgba(19,19,19,.3); --nc-label: rgba(19,19,19,.5); --nc-check-a: #131313; --nc-check-b: #E8E7E3; --nc-leader: #2B4BFF;
+      --name-base: rgba(19,19,19,.1); --name-warm: rgba(43,75,255,.16); --name-hot: rgba(43,75,255,.46);
+      color-scheme: light;
+    }
+    :root[data-theme="light"], :root[data-theme="light"] body { background: var(--stone); color: var(--page-text); }
+    :root[data-theme="light"] ::selection { background: #2B4BFF; color: #FFFFFF; }
+
+    /* Header and menu. */
+    :root[data-theme="light"] .site-header::before { background: rgba(232,231,227,.84); border-bottom-color: rgba(19,19,19,.08); }
+    :root[data-theme="light"] .mobile-menu { background: var(--ink-warm); color: var(--stone); }
+
+    /* Rooms: one paper colour throughout, no cold aurora washes. */
+    :root[data-theme="light"] :is(main, .view, .main-view, .home-stats, .home-commits, .slide-cards-section, .home-process, .home-cta, .experience-view, .skills-view, .services-view, .contact-view, .about-view, .mobile-story) { background: var(--stone); }
+    :root[data-theme="light"] .hero-stage { background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.55), transparent 52%), linear-gradient(180deg, #ECEBE7, #E8E7E3 70%); }
+    :root[data-theme="light"] .hero-stage::before { opacity: .5; background: linear-gradient(90deg, transparent 0 12%, rgba(19,19,19,.07) 12.2% 12.3%, transparent 12.5% 87.5%, rgba(19,19,19,.06) 87.7% 87.8%, transparent 88%); }
+
+    /* Type: flat ink titles (the blue-tinted gradient goes), blue only on small labels. */
+    :root[data-theme="light"] :is(.section-title, .home-section-heading h2, .slide-cards-heading h2) { background-image: linear-gradient(180deg, #131313, #131313); }
+    :root[data-theme="light"] .eyebrow { color: var(--muted); }
+    :root[data-theme="light"] :is(.section-intro, .home-section-heading > p, .slide-cards-heading > p) { color: var(--muted); }
+
+    /* Buttons: the carousel's black pill, blue on hover. */
+    :root[data-theme="light"] :is(.primary-button, .primary-button.primary-button--sm) { color: #FFFFFF; background: var(--ink-warm); box-shadow: 0 12px 24px -14px rgba(19,19,19,.55); }
+    :root[data-theme="light"] :is(.primary-button, .primary-button.primary-button--sm):hover { color: #FFFFFF; background: #2B4BFF; box-shadow: 0 16px 30px -14px rgba(43,75,255,.6); }
+    :root[data-theme="light"] .primary-button .arrow { color: inherit; }
+    :root[data-theme="light"] :is(.hdr-btn, .theme-toggle, .cv-button) { border-color: rgba(19,19,19,.14); background: rgba(241,240,236,.7); color: var(--ink-warm); }
+
+    /* Cards on paper: a shade lighter, hairline edge, soft shadow. */
+    :root[data-theme="light"] :is(.commits-card, .season-header, .experience-card, .skill-category-card, .service-intro, .mobile-story-card, .process-step) { border-color: rgba(19,19,19,.1); background: var(--stone-hi); }
+    :root[data-theme="light"] .home-commits { --c0: rgba(19,19,19,.06); --c1: #C8CFFF; --c2: #8E9EFF; --c3: #5570FF; --c4: #2B4BFF; }
+    :root[data-theme="light"] :is(.skill-tag, .tech-chip, .project-tags span, .featured-stack span, .service-deliverables span, .marquee-item) { border-color: rgba(19,19,19,.14); background: rgba(19,19,19,.03); color: var(--ink-warm); }
+    :root[data-theme="light"] :is(.filter-button, .skills-filter-button)[aria-pressed="true"] { color: #FFFFFF; border-color: var(--ink-warm); background: var(--ink-warm); box-shadow: none; }
+
+    /* Panels that were navy become warm ink. */
+    /* At a glance, light: the telemetry tiles become paper cards. The livery colour, rev lights, tachometer, lap bar
+       and chequered corner all stay, drawn in ink on the light ground. */
+    :root[data-theme="light"] .home-stats .stats-grid .stat-tile { border-color: rgba(19,19,19,.1); color: var(--page-text); background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--hue) 10%, transparent), transparent 60%), var(--stone-hi); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(19,19,19,.04), 0 24px 48px -32px rgba(19,19,19,.35); }
+    :root[data-theme="light"] .home-stats .stats-grid .stat-tile:hover { border-color: color-mix(in srgb, var(--hue) 45%, transparent); box-shadow: inset 3px 0 0 var(--hue), 0 28px 56px -30px color-mix(in srgb, var(--hue) 45%, transparent); }
+    :root[data-theme="light"] .home-stats .stats-grid .stat-tile::after { opacity: .28; }
+    :root[data-theme="light"] .home-stats .stats-grid .stat-tile:hover::after { opacity: .45; }
+    :root[data-theme="light"] .home-stats .stat-top { color: var(--muted); }
+    :root[data-theme="light"] .home-stats .stat-top span:first-child { color: #FFFFFF; box-shadow: 0 6px 14px -8px var(--hue); }
+    :root[data-theme="light"] .home-stats .stats-grid .stat-tile .stat-top span:last-child { color: color-mix(in srgb, var(--hue) 80%, #131313); }
+    :root[data-theme="light"] .home-stats .stats-grid .stat-tile:not(.stat-tile--status) .stat-value { background-image: linear-gradient(180deg, #131313 42%, color-mix(in srgb, #131313 40%, var(--hue)) 118%); }
+    :root[data-theme="light"] .home-stats .stat-label { color: var(--muted); }
+    :root[data-theme="light"] .home-stats .stats-grid .stat-meter { background: rgba(19,19,19,.08); }
+    :root[data-theme="light"] .home-stats .stats-grid .stat-meter::after { background: linear-gradient(90deg, transparent calc(33.333% - 1px), var(--stone-hi) calc(33.333% - 1px) calc(33.333% + 1px), transparent calc(33.333% + 1px) calc(66.666% - 1px), var(--stone-hi) calc(66.666% - 1px) calc(66.666% + 1px), transparent calc(66.666% + 1px)); }
+    :root[data-theme="light"] .rev-lights i { background: rgba(19,19,19,.1); box-shadow: inset 0 1px 1px rgba(19,19,19,.18); }
+    :root[data-theme="light"] .stats-grid.is-on .rev-lights i.on { background: var(--led); box-shadow: 0 0 6px var(--led); }
+    @keyframes pit-chase-light { 0%, 100% { background: rgba(19,19,19,.1); box-shadow: inset 0 1px 1px rgba(19,19,19,.18); } 8%, 28% { background: var(--led); box-shadow: 0 0 7px var(--led); } }
+    :root[data-theme="light"] .stat-tile--status .rev-lights i { animation-name: pit-chase-light; }
+    :root[data-theme="light"] .home-stats .stat-gauge-track { stroke: rgba(19,19,19,.1); }
+    :root[data-theme="light"] .stat-gauge-ticks { stroke: rgba(19,19,19,.38); }
+    :root[data-theme="light"] .stat-needle { stroke: #131313; filter: none; }
+    :root[data-theme="light"] .stat-hub { fill: var(--stone-hi); }
+    :root[data-theme="light"] .stat-flag { background: repeating-conic-gradient(rgba(19,19,19,.09) 0 25%, transparent 0 50%) 0 0 / 12px 12px; }
+    :root[data-theme="light"] .home-stats .stat-tile--status .stat-value { color: var(--page-text); }
+    :root[data-theme="light"] .home-stats .status-dot { box-shadow: 0 0 0 4px var(--stone-hi), 0 0 0 5px rgba(19,19,19,.12), 0 0 14px #22C55E; }
+    :root[data-theme="light"] .cta-panel { border-color: rgba(19,19,19,.2); color: #F1F0EC; background: radial-gradient(70% 90% at 85% 10%, rgba(43,75,255,.22), transparent 60%), var(--ink-warm); }
+    :root[data-theme="light"] .cta-panel::after { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); }
+    :root[data-theme="light"] .cta-panel .contact-link { color: #E8E7E3; border-color: rgba(232,231,227,.22); background: rgba(255,255,255,.04); }
+    :root[data-theme="light"] .cta-panel .primary-button { color: var(--ink-warm); background: #F1F0EC; }
+    :root[data-theme="light"] .cta-panel .primary-button:hover { color: #FFFFFF; background: #2B4BFF; }
+    :root[data-theme="light"] .service-row .service-details { border-color: rgba(19,19,19,.18); background: radial-gradient(circle at 22% 50%, color-mix(in srgb, var(--hue) 18%, transparent), transparent 60%), var(--ink-panel); }
+    :root[data-theme="light"] .about-portrait { border-color: rgba(19,19,19,.16); background: radial-gradient(ellipse at 50% 32%, rgba(43,75,255,.22), transparent 58%), linear-gradient(180deg, #232321, #141413); }
+    :root[data-theme="light"] .contact-form { border-color: rgba(19,19,19,.18); background: var(--ink-panel); }
+
+    /* Work: the page joins the paper instead of turning navy. */
+    :root[data-theme="light"] .work-view { color: var(--page-text); background: var(--stone); }
+    :root[data-theme="light"] .work-view .section-title { background-image: linear-gradient(180deg, #131313, #131313); }
+    :root[data-theme="light"] .work-view :is(.section-intro, .eyebrow) { color: var(--muted); }
+    :root[data-theme="light"] .work-view .filter-button { color: var(--ink-warm); border-color: rgba(19,19,19,.16); background: transparent; }
+    :root[data-theme="light"] .work-view .project-card { border-color: rgba(19,19,19,.1); background: var(--stone-hi); box-shadow: var(--card-shadow); }
+    /* Remaining cool panels on paper, and the header over Work, which no longer sits on navy. */
+    :root:root[data-theme="light"] :is(.about-top, .contact-section, .project-card) { border-color: rgba(19,19,19,.1); color: var(--page-text); background: var(--stone-hi); box-shadow: 0 1px 2px rgba(19,19,19,.04), 0 24px 50px -32px rgba(19,19,19,.35); }
+    :root:root[data-theme="light"] .skill-category-card { border-color: rgba(19,19,19,.1); background: var(--stone-hi); box-shadow: 0 18px 40px -30px rgba(19,19,19,.3); }
+    :root:root[data-theme="light"] .project-card:hover .project-open { color: #FFFFFF; background: var(--ink-warm); }
+    :root:root[data-theme="light"][data-page="work"]:not(.is-scrolled) .brand { color: var(--page-text); }
+    :root:root[data-theme="light"][data-page="work"]:not(.is-scrolled) .brand-mark { color: #FFFFFF; background: var(--ink-warm); }
+    :root:root[data-theme="light"][data-page="work"]:not(.is-scrolled) .site-header :is(.hdr-btn, .menu-toggle) { --hb-bg: rgba(241,240,236,.7); --hb-line: rgba(19,19,19,.14); color: var(--ink-warm); }
+    :root:root[data-theme="light"][data-page="work"]:not(.is-scrolled) .site-header .menu-toggle span { background: var(--ink-warm); }
+    :root:root[data-theme="light"] :is(.project-overlay, .about-copy, .contact-section > div) { color: var(--page-text); background: #E9E8E4; }
+    /* Highlights, light: paper tiles. Photos and the site preview sit under a paper wash on the text side; the
+       pyramid, rings and medal keep their colour; type is ink. The mosaic and its motion are unchanged. */
+    :root[data-theme="light"] .slide-cards-section .hl-tile { border-color: rgba(19,19,19,.1); color: var(--page-text); background: var(--stone-hi); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(19,19,19,.04), 0 26px 52px -34px rgba(19,19,19,.38); }
+    :root[data-theme="light"] .slide-cards-section .hl-tile:hover { border-color: color-mix(in srgb, var(--hue) 45%, transparent); box-shadow: 0 30px 60px -34px color-mix(in srgb, var(--hue) 45%, transparent); }
+    :root[data-theme="light"] .slide-cards-section .hl-glow { background: radial-gradient(70% 60% at 78% 62%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 72%), linear-gradient(160deg, #F4F3EF, #EAE9E5); }
+    :root[data-theme="light"] .slide-cards-section .hl-tile--build .hl-glow { background: radial-gradient(60% 70% at 78% 45%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 70%), linear-gradient(160deg, #F4F3EF, #EAE9E5); }
+    :root[data-theme="light"] .slide-cards-section .hl-shade { background: linear-gradient(120deg, rgba(241,240,236,.94) 0%, rgba(241,240,236,.62) 50%, rgba(241,240,236,.08) 100%), linear-gradient(0deg, rgba(241,240,236,.86) 0%, transparent 46%); }
+    :root[data-theme="light"] .slide-cards-section .hl-tile--work .hl-shade { background: linear-gradient(100deg, rgba(241,240,236,.96) 0%, rgba(241,240,236,.7) 44%, rgba(241,240,236,0) 76%), linear-gradient(0deg, rgba(241,240,236,.9) 0%, transparent 42%); }
+    :root[data-theme="light"] .slide-cards-section .hl-tile--learning .hl-shade { background: linear-gradient(105deg, rgba(241,240,236,.92) 0%, rgba(241,240,236,.55) 50%, rgba(241,240,236,.08) 100%), linear-gradient(0deg, rgba(241,240,236,.8) 0%, transparent 44%); }
+    :root[data-theme="light"] .slide-cards-section .hl-tile--build .hl-shade { background: linear-gradient(90deg, rgba(241,240,236,.85) 0%, rgba(241,240,236,.25) 46%, transparent 70%); }
+    :root[data-theme="light"] .slide-cards-section .hl-media { filter: saturate(.85) brightness(1.04) contrast(1.02); }
+    :root[data-theme="light"] .slide-cards-section .hl-tile--learning .hl-media { filter: saturate(.9) brightness(1.1) contrast(1.02); }
+    :root[data-theme="light"] .slide-cards-section .hl-tint { opacity: .22; }
+    :root[data-theme="light"] .slide-cards-section .hl-window { border-color: rgba(19,19,19,.12); box-shadow: 0 40px 70px -36px rgba(19,19,19,.5), 0 0 0 1px rgba(19,19,19,.04); }
+    :root[data-theme="light"] .slide-cards-section .hl-portrait { filter: drop-shadow(0 22px 30px rgba(19,19,19,.22)); }
+    :root[data-theme="light"] .slide-cards-section .hl-dots { background-image: radial-gradient(color-mix(in srgb, var(--hue) 70%, #131313) .9px, transparent 1.1px); opacity: .55; }
+    :root[data-theme="light"] .slide-cards-section .hl-rings { stroke: color-mix(in srgb, var(--hue) 60%, transparent); }
+    :root[data-theme="light"] .slide-cards-section .hl-year { -webkit-text-stroke: 1px color-mix(in srgb, var(--hue) 65%, transparent); opacity: .7; }
+    :root[data-theme="light"] .slide-cards-section .hl-kicker { color: color-mix(in srgb, var(--hue) 82%, #131313); }
+    :root[data-theme="light"] .slide-cards-section .hl-title { color: var(--page-text); }
+    :root[data-theme="light"] .slide-cards-section .hl-desc { color: var(--muted); }
+    :root[data-theme="light"] .slide-cards-section .hl-cta { border-color: rgba(19,19,19,.18); color: var(--page-text); background: rgba(241,240,236,.7); }
+    :root[data-theme="light"] .slide-cards-section .hl-cta:hover { border-color: var(--ink-warm); color: #FFFFFF; background: var(--ink-warm); }
+    @media (max-width: 767px) { :root[data-theme="light"] .slide-cards-section .hl-tile--build .hl-shade { background: linear-gradient(0deg, rgba(241,240,236,.96) 0%, rgba(241,240,236,.75) 36%, transparent 62%); } }
+    /* Cards that slide in from the side start off-screen; never let them widen the page. */
+    main { overflow-x: clip; }
   </style>
 </head>
 <body>
@@ -1598,7 +1704,7 @@
         <div class="character is-idle" data-character aria-label="Haniel with curly dark hair and glasses, wearing a black oversized F1 T-shirt and white cargo trousers">
           <div class="avatar-placeholder" aria-hidden="true"><i class="hair"></i><i class="head"></i><i class="glasses"></i><i class="beard"></i><i class="neck"></i><i class="shirt"></i><i class="jacket"></i><i class="lapel"></i><i class="arms"></i><i class="hands"></i><i class="watch"></i><i class="belt"></i><i class="buckle"></i><i class="trousers"></i></div>
           <img class="avatar-image pose-front" alt="" aria-hidden="true">
-          <img class="hero-still" src="assets/haniel-hero.webp" width="1280" height="720" alt="" aria-hidden="true" decoding="async">
+          <img class="hero-still" src="assets/haniel-hero-hd.webp" width="2560" height="1440" alt="" aria-hidden="true" decoding="async">
           <img class="avatar-image pose-right" alt="Haniel's anime portrait facing right">
           <img class="avatar-image pose-left" alt="Haniel's anime portrait facing left">
           <span class="character-shadow" aria-hidden="true"></span>
@@ -1833,7 +1939,7 @@
       }
     };
     const CONFIG = {
-      assets: { finalFrame: "assets/haniel-stop-hq.webp", staticFront: "assets/haniel-stop-hq.webp", walkVideo: "video.mp4", walkDuration: 5000, left: "", right: "" }
+      assets: { finalFrame: "assets/haniel-stop-hq.webp", staticFront: "assets/haniel-stop-hq.webp", walkVideo: "assets/haniel-walk-hd.mp4", walkDuration: 5000, left: "", right: "" }
     };
 
     (() => {
@@ -1899,7 +2005,7 @@
         themeToggle.setAttribute("aria-label", `Switch to ${nextMode} mode`);
         themeToggle.title = `Switch to ${nextMode} mode`;
         themeToggle.querySelectorAll("[data-theme-label]").forEach(node => { node.textContent = isDark ? "Light" : "Dark"; });
-        if (themeColor) themeColor.content = isDark ? "#111522" : "#F5F8FC";
+        if (themeColor) themeColor.content = isDark ? "#111522" : "#E8E7E3";
       }
 
       function setTheme(theme) {
@@ -2226,7 +2332,7 @@
           const logo = item.logo ? `<img src="${esc(item.logo)}" alt="">` : `<span>${esc(initials)}</span>`;
           const employment = item.employment ? `<span> · ${esc(item.employment)}</span>` : "";
           const meta = [item.dates,item.location].filter(Boolean).map(esc).join(" · ");
-          return `<article class="experience-item${isLive ? " is-live" : ""}" data-experience-item><span class="experience-node" aria-hidden="true"></span><div class="experience-card"><div class="experience-mark" aria-hidden="true">${logo}</div><div class="tile-content">${strip}<div class="experience-heading"><div><h2 class="experience-role">${esc(item.role)}</h2><p class="experience-company">${esc(item.company)}${employment}</p></div></div><p class="experience-meta">${meta}</p>${podium}<ul class="experience-achievements">${item.achievements.map(line => `<li>${esc(line)}</li>`).join("")}</ul><div class="tech-list">${item.tech.map(tech => `<span class="tech-chip">${esc(tech)}</span>`).join("")}</div></div></div></article>`;
+          return `<article class="experience-item${isLive ? " is-live" : ""}" data-experience-item><span class="experience-node" aria-hidden="true"></span><div class="experience-card"><div class="experience-mark" aria-hidden="true">${logo}</div><div class="tile-content">${strip}<div class="experience-heading"><div><h2 class="experience-role">${esc(item.role)}</h2><p class="experience-company">${esc(item.company)}${employment}</p></div></div><p class="experience-meta">${meta}</p>${podium}<ul class="experience-achievements">${item.achievements.map(line => `<li>${esc(line)}</li>`).join("")}</ul></div></div></article>`;
         }).join("");
       }
 
@@ -2792,7 +2898,7 @@
           const covered = getComputedStyle(canvas).objectFit === "cover";
           const fitScale = (covered ? Math.max : Math.min)(bounds.width / sourceWidth, bounds.height / sourceHeight);
           const phone = window.matchMedia("(max-width: 767px)").matches;
-          const pixelCap = Math.sqrt(3.7e6 / (sourceWidth * sourceHeight));
+          const pixelCap = Math.sqrt((phone ? 3.7e6 : 6.5e6) / (sourceWidth * sourceHeight));
           const renderScale = Math.max(1, Math.min(phone ? 1.5 : 2, pixelCap, fitScale * Math.min(window.devicePixelRatio || 1, 3)));
           canvas.width = Math.max(1, Math.round(sourceWidth * renderScale));
           canvas.height = Math.max(1, Math.round(sourceHeight * renderScale));
@@ -2803,7 +2909,7 @@
             const cpuCanvas = document.createElement("canvas");
             cpuCanvas.className = "avatar-video-canvas";
             cpuCanvas.setAttribute("aria-hidden", "true");
-            const cpuScale = Math.min(renderScale, .75);
+            const cpuScale = Math.min(renderScale, .75) * Math.min(1, 1280 / sourceWidth);
             cpuCanvas.width = Math.max(1, Math.round(sourceWidth * cpuScale));
             cpuCanvas.height = Math.max(1, Math.round(sourceHeight * cpuScale));
             canvas.replaceWith(cpuCanvas);
@@ -3103,6 +3209,43 @@
         else window.scrollTo({ top: y, behavior: "smooth" });
         return target;
       }
+      // Hero scroll-out: as the page leaves the hero, the intro lifts away, the circuit and the name drift up at
+      // different speeds, and the figure settles back slightly, so the first scroll has depth instead of a flat cut.
+      function setupHeroScroll() {
+        const stage = document.querySelector("#view-main .hero-stage");
+        if (!stage) return;
+        const intro = stage.querySelector(".hero-intro"), circuit = stage.querySelector(".name-circuit"), cta = stage.querySelector(".hero-cta");
+        gsap.set([intro, circuit, cta].filter(Boolean), { clearProps: "transform,opacity,visibility" });
+        if (circuit) gsap.set(circuit, { clearProps: "y" });
+        gsap.set(stage, { "--hs": 0 });
+        const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: stage, start: "top top", end: "bottom top", scrub: .8 } });
+        if (intro) tl.to(intro, { y: -110, autoAlpha: 0, duration: .7 }, 0);
+        if (circuit) tl.to(circuit, { opacity: .45, duration: 1 }, 0);
+        if (cta) tl.to(cta, { y: -50, autoAlpha: 0, duration: .45 }, 0);
+        tl.to(stage, { "--hs": 1, duration: 1 }, 0);
+        if (tl.scrollTrigger) pageTriggers.push(tl.scrollTrigger);
+      }
+      // Section reveals: each heading's label, title and note rise into place in turn; the commits board and
+      // the footer follow. fromTo with explicit end states, so a reveal cut short by a route change never sticks.
+      function riseIn(targets, trigger, options = {}) {
+        const list = [...targets].filter(Boolean);
+        if (!list.length) return;
+        const tween = gsap.fromTo(list, { y: options.y ?? 48, opacity: 0 }, { y: 0, opacity: 1, duration: options.duration ?? 1.15, ease: "expo.out", stagger: options.stagger ?? .1, clearProps: "transform,opacity", scrollTrigger: { trigger, start: options.start ?? "top 86%", once: true } });
+        if (tween.scrollTrigger) pageTriggers.push(tween.scrollTrigger);
+      }
+      function setupHomeReveals() {
+        document.querySelectorAll("#view-main :is(.home-section-heading, .slide-cards-heading)").forEach(heading => {
+          riseIn(heading.querySelectorAll(":scope > div > .eyebrow, :scope > div > h2, :scope > p"), heading);
+        });
+        const projectsHeading = document.querySelector("#view-main .home-projects-heading");
+        if (projectsHeading) riseIn(projectsHeading.children, projectsHeading);
+        const commits = document.querySelector("#view-main .commits-card");
+        if (commits) riseIn([commits], commits, { y: 70, duration: 1.3, start: "top 90%" });
+      }
+      function setupFooterReveal() {
+        const footer = document.querySelector(".site-footer");
+        if (footer) riseIn(footer.children, footer, { y: 24, start: "top 98%", stagger: .08 });
+      }
       function setupMainMotion() {
         const hero = document.querySelector("#view-main [data-character]");
         const cta = document.querySelector(".hero-cta");
@@ -3122,14 +3265,18 @@
             const tween = gsap.fromTo(card,{x,opacity:0},{x:0,opacity:1,duration:.85,ease:"power3.out",scrollTrigger:{trigger:card,start:"top 88%",toggleActions:"play reverse play reverse"}});
             if (tween.scrollTrigger) pageTriggers.push(tween.scrollTrigger);
           });
+          setupHeroScroll();
           setupFeaturedMotion();
           // After the pinned carousel, so triggers below it account for its pin spacing.
           setupHomeMotion();
+          setupHomeReveals();
           setupSlideCardReveals(document.querySelector("[data-view='main']"));
           return;
         }
+        setupHeroScroll();
         setupFeaturedMotion();
         setupHomeMotion();
+        setupHomeReveals();
         setupSlideCardReveals(document.querySelector("[data-view='main']"));
       }
       function setupHomeMotion() {
@@ -3145,7 +3292,7 @@
         }
         // Stats: tiles rise in, numbers count up, meters charge to their share of the largest count.
         const tiles = document.querySelectorAll("[data-stat-tile]");
-        if (tiles.length && !collab.active) {
+        if (tiles.length) {
           const tween = gsap.fromTo(tiles, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .08, ease: "expo.out", clearProps: "transform", scrollTrigger: { trigger: ".stats-grid", start: "top 86%", once: true } });
           if (tween.scrollTrigger) pageTriggers.push(tween.scrollTrigger);
         }
@@ -3211,7 +3358,6 @@
         cards.forEach(card => card.classList.remove("is-revealed"));
         gsap.set(cards,{clearProps:"transform,opacity"});
         gsap.set(container.querySelectorAll(".slide-card-content > *"),{clearProps:"transform,opacity"});
-        if (collab.active) return; // The designer cursors place these cards.
         if (reducedMotion) {
           gsap.fromTo(cards,{opacity:0},{opacity:1,duration:.28,ease:"power1.out",stagger:.025,clearProps:"opacity"});
           return;
@@ -3294,7 +3440,7 @@
         const spine = document.querySelector(".timeline-spine");
         gsap.fromTo(spine,{scaleY:0},{scaleY:1,ease:"none",scrollTrigger:{trigger:timeline,start:"top 70%",end:"bottom 20%",scrub:.7}});
         if (spine._trigger) pageTriggers.push(spine._trigger);
-        if (!collab.active) document.querySelectorAll("[data-experience-item]").forEach((item,index) => {
+        document.querySelectorAll("[data-experience-item]").forEach((item,index) => {
           const card = item.querySelector(".experience-card");
           const node = item.querySelector(".experience-node");
           const direction = index % 2 === 0 ? -72 : 72;
@@ -3361,14 +3507,14 @@
       }
       function setupWorkMotion() {
         document.querySelectorAll(".project-card").forEach((card,index) => {
-          if (!collab.active) sideReveal(card,index % 2 === 0 ? -1 : 1,84);
+          sideReveal(card,index % 2 === 0 ? -1 : 1,84);
           setupPixelReveal(card);
         });
       }
       function setupAboutMotion() {
         document.querySelectorAll("[data-about-count]").forEach(countAnimation);
         const aboutParts = document.querySelectorAll(".about-top > .about-portrait, .about-top > .about-copy");
-        if (!collab.active) aboutParts.forEach((part,index) => sideReveal(part,index === 0 ? -1 : 1,82));
+        aboutParts.forEach((part,index) => sideReveal(part,index === 0 ? -1 : 1,82));
         const portrait = document.querySelector("[data-parallax]");
         const character = document.querySelector("[data-about-character]");
         if (!reducedMotion && window.matchMedia("(pointer:fine)").matches) {
@@ -3387,10 +3533,9 @@
       }
       function setupSkillsMotion() {
         const parts = document.querySelectorAll(".skill-category-card");
-        if (!collab.active) parts.forEach((part,index) => sideReveal(part,index === 0 ? -1 : 1,76));
+        parts.forEach((part,index) => sideReveal(part,index === 0 ? -1 : 1,76));
       }
       function setupServicesMotion() {
-        if (collab.active) return;
         document.querySelectorAll(".service-row").forEach(row => {
           sideReveal(row.querySelector(".service-intro"),-1,72);
           sideReveal(row.querySelector(".service-details"),1,72);
@@ -3398,13 +3543,12 @@
       }
       function setupContactMotion() {
         const parts = document.querySelectorAll(".contact-section > div, .contact-section > form");
-        if (!collab.active) parts.forEach((part,index) => sideReveal(part,index === 0 ? -1 : 1,82));
+        parts.forEach((part,index) => sideReveal(part,index === 0 ? -1 : 1,82));
       }
       function setupPageMotion(route, refreshNow = true) {
         killPageTriggers();
         rail.observe(document.querySelector(`[data-view="${route}"]`));
         if (!hasGSAP) {
-          collab.prepare(route);
           document.querySelectorAll("[data-about-count]").forEach(node=>node.textContent=node.dataset.target);
           return;
         }
@@ -3423,10 +3567,10 @@
         if (route === "services") setupServicesMotion();
         if (route === "contact") setupContactMotion();
         if (route !== "main") setupSlideCardReveals(document.querySelector(`[data-view="${route}"]`));
+        setupFooterReveal();
         const active = document.querySelector(`[data-view="${route}"]`);
         const pageProgress = addTrigger({trigger:active,start:"top top",end:()=>ScrollTrigger.maxScroll(window),onUpdate:()=>setProgress()});
         if (refreshNow) ScrollTrigger.refresh();
-        collab.prepare(route);
       }
       function updateNav(route) {
         navLinks.forEach(link => { if (link.dataset.route === route) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current"); });
@@ -3932,7 +4076,7 @@ void main() {
         // per column, interpolated on the distance field, give the raw outline in hero coordinates.
         function silhouette() {
           const node = nameEl.firstChild, text = nameEl.textContent;
-          const stageRect = stage.getBoundingClientRect();
+          const stageRect = svg.getBoundingClientRect();
           if (!node || node.nodeType !== 3 || !text.trim() || !stageRect.width) return null;
           const style = getComputedStyle(nameEl);
           const F = parseFloat(style.fontSize), spacing = parseFloat(style.letterSpacing) || 0;
@@ -4614,390 +4758,6 @@ void main() {
         resize();
       }
 
-      // ——— Collaborative build: ten designer cursors assemble each page, layer by layer, as it scrolls into view. ———
-      // A free designer glides in, clicks the card's top-left corner, drags the frame out to full size (the card is
-      // revealed exactly inside the frame, with a live W × H label), lets go and rests beside the work.
-      const collab = (() => {
-        const off = { active: false, prepare() {}, reset() {} };
-        const supported = !reducedMotion && "IntersectionObserver" in window
-          && window.CSS && CSS.supports("clip-path", "inset(0 0 0 0 round 4px)");
-        if (!supported) return off;
-
-        const TEAM = [["Haniel", "#2F7BFF"], ["Aashna", "#E5484D"], ["Lesmin", "#8E4EC6"], ["Adil", "#12A594"], ["Sourav", "#F76B15"]];
-        // Draw composite artwork as one object; build the surrounding text, surfaces
-        // and controls independently. This keeps the circuit's live SVG paths intact.
-        const artwork = "svg,canvas,img,video,.character,.project-art,.featured-art,.featured-wheel,.commits-chart,.page-progress-rail,.marquee-track,.stat-meter,.slide-card-icon,.rev-lights,.stat-flag";
-        const component = "h1,h2,h3,h4,p,a,button,label,input,select,textarea,li,dt,dd,time";
-        const ignored = "script,style,source,template,.sr-only,.edge-glow,.featured-glare,.mobile-menu[aria-hidden=true],.project-detail[aria-hidden=true],.featured-slide[aria-hidden=true],.hl-mosaic";
-        const LABELS = [[".stat-tile", "Stat card"], [".commits-card", "GitHub chart"], [".slide-card", "Highlight card"], [".process-step", "Process step"],
-          [".cta-panel", "CTA panel"], [".season-header", "Season bar"], [".experience-card", "Experience card"], [".filter-list, .skills-filter-list", "Filters"],
-          [".project-card", "Project card"], [".about-top", "About hero"], [".about-stat", "Counter"], [".marquee-section", "Tools strip"],
-          [".skill-category-card", "Skill group"], [".service-row", "Service"], [".services-cta", "CTA"], [".contact-section", "Contact form"]];
-        const labelFor = el => (LABELS.find(([selector]) => el.matches(selector)) || [null, el.matches("h1,h2,h3,h4,p") ? "Text" : el.matches("a,button") ? "Control" : el.matches(artwork) ? "Artwork" : "Layer"])[1];
-
-        const layer = document.createElement("div");
-        layer.className = "collab-layer";
-        layer.setAttribute("aria-hidden", "true");
-        document.body.append(layer);
-        const arrow = `<svg viewBox="0 0 17 21" width="12" height="15"><path d="M1.6 1.6v15.6l4.4-4.2 2.9 6.5 2.7-1.2-2.9-6.3h6.2z"/></svg>`;
-        const cursors = TEAM.map(([name, color], i) => {
-          const el = document.createElement("div");
-          el.className = "collab-cursor";
-          el.style.setProperty("--c", color);
-          el.innerHTML = `${arrow}<span class="collab-name">${name}</span>`;
-          layer.append(el);
-          return { el, color, x: -60, y: 120 + i * 40, shown: false, job: null, anchor: null, ox: 0, oy: 0, readyAt: 0, lastUsed: -i, phase: Math.random() * 6.28 };
-        });
-
-        const skip = document.createElement("button");
-        skip.className = "build-skip";
-        skip.type = "button";
-        skip.textContent = "Skip build";
-        skip.hidden = true;
-        document.body.append(skip);
-        let skipped = false;
-        function skipBuild() {
-          skipped = true;
-          reset();
-          startHeroWalk();
-        }
-        skip.addEventListener("click", skipBuild);
-        window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", event => {
-          if (event.matches) skipBuild();
-        });
-        const built = new WeakSet();
-        // Corners appear a little less often than straight edges.
-        const EDGES = ["top", "bottom", "left", "right", "top", "bottom", "left", "right", "top-left", "top-right", "bottom-left", "bottom-right"];
-        let lastEdge = "";
-        const pending = new Set();
-        const parked = new Set();
-        let queue = [], observer = null, raf = 0, lastTick = 0, lastScroll = window.scrollY;
-        const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-        const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-        const rand = (a, b) => a + Math.random() * (b - a);
-
-        const finish = target => {
-          target.style.removeProperty("--build-mask");
-          target.dataset.build = "done";
-          built.add(target);
-          if (target.matches("#view-main [data-character]")) startHeroWalk();
-          pending.delete(target);
-          observer?.unobserve(target);
-        };
-        const reveal = target => { queue = queue.filter(t => t !== target); finish(target); };
-
-        function startJob(cursor, target, now, delay) {
-          const r = target.getBoundingClientRect();
-          if (!r.width || !r.height) { finish(target); return false; }
-          const vw = window.innerWidth, vh = window.innerHeight;
-          const onScreen = cursor.shown && cursor.x > -20 && cursor.x < vw + 20 && cursor.y > -20 && cursor.y < vh + 20;
-          if (!onScreen) {
-            // Off-screen designers fly in from any edge or corner: each edge equally likely, never the same twice running.
-            let side = EDGES[Math.floor(Math.random() * EDGES.length)];
-            if (side === lastEdge) side = EDGES[(EDGES.indexOf(side) + 1 + Math.floor(Math.random() * (EDGES.length - 1))) % EDGES.length];
-            lastEdge = side;
-            const cx = clamp(r.left + r.width / 2, 0, vw);
-            if (side === "top" || side === "bottom") { cursor.x = clamp(cx + rand(-.45, .45) * vw, -20, vw + 20); cursor.y = side === "top" ? -40 : vh + 40; }
-            else if (side === "left" || side === "right") { cursor.x = side === "left" ? -40 : vw + 40; cursor.y = rand(.12, .88) * vh; }
-            else { cursor.x = side.endsWith("left") ? -40 : vw + 40; cursor.y = side.startsWith("top") ? -40 : vh + 40; }
-          }
-          // Grab any corner that's on screen and drag toward the opposite one.
-          let gx = Math.random() < .5 ? 0 : 1, gy = Math.random() < .5 ? 0 : 1;
-          const leftOk = r.left >= 12, rightOk = r.right <= vw - 12, topOk = r.top >= 12, bottomOk = r.bottom <= vh - 12;
-          if (gx === 1 && !rightOk) gx = 0; else if (gx === 0 && !leftOk && rightOk) gx = 1;
-          if (gy === 1 && !bottomOk) gy = 0; else if (gy === 0 && !topOk && bottomOk) gy = 1;
-          // A hand rarely stretches width and height in perfect lockstep.
-          const leadWidth = Math.random() < .5;
-          const frame = document.createElement("div");
-          frame.className = "collab-frame";
-          frame.style.setProperty("--c", cursor.color);
-          frame.innerHTML = `<span class="collab-tag">${labelFor(target)}</span><i></i><i></i><i></i><i></i><span class="collab-size"></span>`;
-          layer.append(frame);
-          const speed = queue.length > 6 ? .22 : .36;
-          const dx = r.left + gx * r.width - cursor.x, dy = r.top + gy * r.height - cursor.y, dist = Math.hypot(dx, dy) || 1;
-          const bend = clamp(dist * .16, 18, 110) * (Math.random() < .5 ? -1 : 1);
-          cursor.job = {
-            target, frame, size: frame.querySelector(".collab-size"), stage: "wait", t0: now + delay,
-            fromX: cursor.x, fromY: cursor.y, bendX: (-dy / dist) * bend, bendY: (dx / dist) * bend,
-            travel: clamp(200 + dist * .32, 300, 600) * speed * rand(.88, 1.12), gx, gy,
-            lagW: leadWidth ? rand(0, .06) : rand(.12, .28), lagH: leadWidth ? rand(.12, .28) : rand(0, .06),
-            resize: clamp(420 + Math.hypot(r.width, r.height) * .16, 480, 760) * speed, el: 0,
-            radius: parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0,
-            w0: Math.min(r.width, Math.max(34, r.width * .16)), h0: Math.min(r.height, Math.max(26, r.height * .16)),
-            label: ""
-          };
-          cursor.anchor = null;
-          cursor.lastUsed = now;
-          target.dataset.build = "building";
-
-          return true;
-        }
-
-        function assign(now) {
-          if (!introFinished || (isTransitioning && !transitionRevealing)) return;
-          const free = cursors.filter(c => !c.job && now >= c.readyAt).sort((a, b) => a.lastUsed - b.lastUsed);
-          let stagger = 0;
-
-          while (queue.length && free.length) {
-            // Draw independent layers together once their containing frame is visible.
-            const index = queue.findIndex(el => !el.parentElement?.closest('[data-build="pending"], [data-build="building"]'));
-            if (index < 0) break;
-            const [target] = queue.splice(index, 1);
-            if (!target.isConnected || target.dataset.build !== "pending") continue;
-            if (target.closest(".mobile-menu[aria-hidden=true],.project-detail[aria-hidden=true],.featured-slide[aria-hidden=true]")) {
-              observer.unobserve(target);
-              pending.delete(target);
-              target.removeAttribute("data-build");
-              continue;
-            }
-            // Spread the work: the designer who has waited longest takes the next card.
-            const cursor = free.shift();
-            if (startJob(cursor, target, now, stagger)) stagger += 90;
-            else free.unshift(cursor);
-          }
-          // Five designers can't place everything at once. Anything that has waited its turn too long glides in on its
-          // own, in reading order (and whatever sits inside it follows straight after), so the page is never left empty.
-          for (let i = 0; i < queue.length; i++) {
-            const target = queue[i];
-            const holder = target.parentElement?.closest("[data-build]");
-            if (holder && (holder.dataset.build === "pending" || holder.dataset.build === "building")) { waitingSince.delete(target); continue; }
-            if (!(holder && settled.has(holder))) {
-              if (!waitingSince.has(target)) { waitingSince.set(target, now); continue; }
-              if (now - waitingSince.get(target) < 520) continue;
-            }
-            queue.splice(i--, 1);
-            if (!target.isConnected || target.dataset.build !== "pending") continue;
-            if (target.closest(".mobile-menu[aria-hidden=true],.project-detail[aria-hidden=true],.featured-slide[aria-hidden=true]")) {
-              observer.unobserve(target);
-              pending.delete(target);
-              target.removeAttribute("data-build");
-              continue;
-            }
-            settle(target, now);
-          }
-        }
-        const waitingSince = new WeakMap(), settled = new WeakSet();
-        let settleAt = 0;
-        function settle(target, now) {
-          const at = Math.max(now, Math.min(settleAt, now + 300));
-          settleAt = at + 24;
-          finish(target);
-          settled.add(target);
-          try { target.animate([{ opacity: 0, offset: 0 }], { duration: 520, delay: at - now, easing: "cubic-bezier(.22,.7,.25,1)", fill: "backwards" }); } catch (_) {}
-        }
-
-        function tick(now) {
-          raf = 0;
-          const vw = window.innerWidth, vh = window.innerHeight;
-          const dt = clamp(now - lastTick, 0, 50);
-          lastTick = now;
-          // Keep pace with the reader: faster hands while scrolling quickly.
-          const scrollSpeed = Math.abs(window.scrollY - lastScroll) / Math.max(dt, 1);
-          lastScroll = window.scrollY;
-          const pace = scrollSpeed > 1.5 ? 2.2 : scrollSpeed > .7 ? 1.5 : 1;
-          // Leave unseen layers pending so they can be drawn when the reader returns. A layer resting exactly on the
-          // screen edge still counts as intersecting, so the observer won't report it again: park it and re-check here.
-          parked.forEach(target => {
-            const box = target.getBoundingClientRect();
-            if (target.dataset.build !== "pending") parked.delete(target);
-            else if (box.width && box.bottom > 0 && box.top < vh) { parked.delete(target); if (!queue.includes(target)) queue.push(target); sortQueue(); }
-          });
-          if (queue.length) queue = queue.filter(target => {
-            const box = target.getBoundingClientRect();
-            if (!box.width || box.bottom <= 0 || box.top >= vh) { if (box.width) parked.add(target); return false; }
-            return true;
-          });
-          // Read every rect first, then write, so the frame never forces extra layouts.
-          const rects = cursors.map(c => (c.job ? c.job.target.getBoundingClientRect() : c.anchor ? c.anchor.getBoundingClientRect() : null));
-          let keepGoing = false;
-          cursors.forEach((c, i) => {
-            const r = rects[i], job = c.job;
-            if (job) {
-              keepGoing = true;
-              if (!r.width || !job.target.isConnected) { job.frame.remove(); finish(job.target); c.job = null; c.el.classList.remove("is-pressing"); return; }
-              if (job.stage === "wait") {
-                if (now < job.t0) return;
-                job.stage = "travel"; job.el = 0; c.shown = true; c.el.classList.add("is-on");
-              }
-              // A card about to leave the top of the screen gets finished quickly.
-              job.el += dt * pace * (r.top < vh * .22 ? 2 : 1);
-              if (job.stage === "travel") {
-                const p = Math.min(1, job.el / job.travel), e = ease(p);
-                const tx = clamp(r.left + job.gx * r.width, 8, vw - 8), ty = clamp(r.top + job.gy * r.height, 8, vh - 8);
-                const mx = (job.fromX + tx) / 2 + job.bendX, my = (job.fromY + ty) / 2 + job.bendY;
-                c.x = (1 - e) * (1 - e) * job.fromX + 2 * (1 - e) * e * mx + e * e * tx;
-                c.y = (1 - e) * (1 - e) * job.fromY + 2 * (1 - e) * e * my + e * e * ty;
-                if (p >= 1) { job.stage = "press"; job.el = 0; c.el.classList.add("is-pressing"); job.frame.classList.add("is-on"); }
-              }
-              if (job.stage === "press" || job.stage === "resize") {
-                let ew = 0, eh = 0;
-                if (job.stage === "press" && job.el >= 75) { job.stage = "resize"; job.el = 0; }
-                if (job.stage === "resize") {
-                  const p = Math.min(1, job.el / job.resize);
-                  ew = ease(clamp((p - job.lagW) / (1 - job.lagW), 0, 1));
-                  eh = ease(clamp((p - job.lagH) / (1 - job.lagH), 0, 1));
-                  if (p >= 1) { job.stage = "release"; job.el = 0; }
-                }
-                const w = job.w0 + (r.width - job.w0) * ew, h = job.h0 + (r.height - job.h0) * eh;
-                // The frame stays pinned to the grabbed corner and grows toward the opposite one.
-                const fx = r.left + (job.gx ? r.width - w : 0), fy = r.top + (job.gy ? r.height - h : 0);
-                job.frame.style.transform = `translate3d(${fx.toFixed(1)}px,${fy.toFixed(1)}px,0)`;
-                job.frame.style.width = `${w.toFixed(1)}px`;
-                job.frame.style.height = `${h.toFixed(1)}px`;
-                const cutX = ((1 - w / r.width) * 100).toFixed(3), cutY = ((1 - h / r.height) * 100).toFixed(3);
-                job.target.style.setProperty("--build-mask", `inset(${job.gy ? cutY : 0}% ${job.gx ? 0 : cutX}% ${job.gy ? 0 : cutY}% ${job.gx ? cutX : 0}% round ${job.radius}px)`);
-                const label = `${Math.round(w)} × ${Math.round(h)}`;
-                if (label !== job.label) { job.size.textContent = label; job.label = label; }
-                c.x = clamp(job.gx ? fx : fx + w, 8, vw - 8);
-                c.y = clamp(job.gy ? fy : fy + h, 8, vh - 8);
-              }
-              if (job.stage === "release") {
-                if (!job.released) {
-                  job.released = true;
-                  finish(job.target);
-                  c.el.classList.remove("is-pressing");
-                  job.frame.classList.add("is-out");
-                  job.bx = c.x; job.by = c.y;
-                  // Rest near the corner it let go of, nudged outward by a different amount each time, kept on screen.
-                  const outX = job.gx ? -1 : 1, outY = job.gy ? -1 : 1;
-                  c.ox = clamp(job.bx + outX * rand(6, 26) + rand(-10, 10), 14, vw - 90) - r.left;
-                  c.oy = clamp(job.by + outY * rand(4, 20) + rand(-8, 8), 20, vh - 30) - r.top;
-                }
-                // The fading frame keeps hugging the card even if the page scrolls while it fades.
-                job.frame.style.transform = `translate3d(${r.left.toFixed(1)}px,${r.top.toFixed(1)}px,0)`;
-                job.frame.style.width = `${r.width.toFixed(1)}px`;
-                job.frame.style.height = `${r.height.toFixed(1)}px`;
-                const p = Math.min(1, job.el / 220), e = ease(p);
-                c.x = job.bx + (r.left + c.ox - job.bx) * e;
-                c.y = job.by + (r.top + c.oy - job.by) * e;
-                if (p >= 1) {
-                  job.frame.remove();
-                  c.job = null;
-                  c.anchor = job.target;
-                  c.readyAt = now + rand(30, 120);
-                }
-              }
-            } else if (c.anchor) {
-              if (!r || !r.width) { c.anchor = null; c.shown = false; c.el.classList.remove("is-on"); return; }
-              if (now > c.readyAt + 550) {
-                c.anchor = null; c.shown = false; c.el.classList.remove("is-on");
-              } else {
-                c.x = r.left + c.ox; c.y = r.top + c.oy;
-                keepGoing = true;
-              }
-            }
-          });
-          cursors.forEach(c => { c.el.style.transform = `translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0)`; });
-          assign(now);
-          skip.hidden = !queue.length && !cursors.some(c => c.job);
-          if (queue.length || cursors.some(c => c.job)) keepGoing = true;
-          if (keepGoing && !document.hidden) raf = requestAnimationFrame(tick);
-        }
-        function kick() {
-          if (raf || document.hidden) return;
-          lastTick = performance.now();
-          lastScroll = window.scrollY;
-          raf = requestAnimationFrame(tick);
-        }
-
-        function onIntersect(entries) {
-          entries.forEach(entry => {
-            const target = entry.target;
-            if (target.dataset.build !== "pending") { observer?.unobserve(target); return; }
-            if (entry.isIntersecting) { if (!queue.includes(target)) queue.push(target); }
-            else { queue = queue.filter(el => el !== target); parked.delete(target); }
-          });
-          sortQueue();
-          kick();
-        }
-        // Build top to bottom, left to right.
-        function sortQueue() {
-          const priority = el => el.closest(".mobile-menu.is-open, .project-detail.is-open") ? 0 : el.matches(".hero-stage") ? 1 : 2;
-          queue.sort((a, b) => priority(a) - priority(b) || (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-        }
-
-        function reset() {
-          skip.hidden = true;
-          changes.disconnect();
-          observer?.disconnect();
-          observer = null;
-          cursors.forEach(c => {
-            if (c.job) { c.job.frame.remove(); finish(c.job.target); c.job = null; }
-            c.anchor = null; c.shown = false;
-            c.el.classList.remove("is-on", "is-pressing");
-          });
-          queue = [];
-          parked.clear();
-          pending.forEach(el => { el.removeAttribute("data-build"); el.style.removeProperty("--build-mask"); });
-          pending.clear();
-        }
-
-        function collect(el) {
-          if (!(el instanceof Element) || el.matches(ignored) || el.hidden) return;
-          const style = getComputedStyle(el);
-          if (style.display === "none") return;
-          const object = el.matches(artwork);
-          const control = el.matches(component);
-          const text = [...el.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
-          const surface = style.backgroundImage !== "none" || style.backgroundColor !== "rgba(0, 0, 0, 0)"
-            || style.borderTopStyle !== "none" || style.boxShadow !== "none";
-          if (object || control || text || surface || el.matches(".site-footer,.hero-stage,.brand-mark,.process-line")) {
-            if (!built.has(el) && !pending.has(el) && el.getClientRects().length) {
-              el.dataset.build = "pending";
-              pending.add(el);
-              observer.observe(el);
-            }
-          }
-          if (object || el.matches("h1,h2,h3,h4,p,a:not(.brand),button:not(.project-card),textarea")) return;
-          for (const child of el.children) collect(child);
-        }
-
-        const changes = new MutationObserver(records => {
-          if (!observer) return;
-          for (const record of records) {
-            if (record.target.closest("svg, .commits-chart, .character, .marquee-track")) continue;
-            if (record.type === "attributes") {
-              if (record.target.getAttribute("aria-hidden") !== "true") collect(record.target);
-            } else {
-              for (const node of record.addedNodes) {
-                if (node instanceof Element && !node.closest("[hidden],.featured-slide[aria-hidden=true]")) collect(node);
-              }
-              for (const node of record.removedNodes) {
-                if (!(node instanceof Element) || node.isConnected) continue;
-                for (const removed of [node, ...node.querySelectorAll("[data-build=pending]")]) {
-                  pending.delete(removed);
-                  observer.unobserve(removed);
-                }
-              }
-            }
-          }
-        });
-        function prepare(route) {
-          reset();
-          if (skipped) return;
-          const view = document.querySelector(`[data-view="${route}"]`);
-          const roots = [document.querySelector(".site-header"), view, document.querySelector(".page-progress-rail"),
-            document.querySelector(".site-footer"), menu, detail];
-          observer = new IntersectionObserver(onIntersect, {threshold: 0});
-          for (const root of roots) {
-            collect(root);
-            changes.observe(root, {childList:true, subtree:true, attributes:true, attributeFilter:["aria-hidden","hidden"]});
-          }
-        }
-        // A keyboard user can enter a control before its turn in the sequence.
-        document.addEventListener("focusin", event => {
-          for (let el = event.target; el instanceof Element; el = el.parentElement) {
-            if (el.dataset.build === "pending") reveal(el);
-          }
-        });
-
-        window.matchMedia("(max-width: 899px)").addEventListener("change", () => {
-          if (introFinished) prepare(currentPage);
-        });
-        window.addEventListener("scroll", kick, { passive: true });
-        document.addEventListener("visibilitychange", kick);
-        return { active: true, prepare, reset };
-      })();
 
       let scrollRefreshTimer = 0;
       function refreshScrollGeometry() {
