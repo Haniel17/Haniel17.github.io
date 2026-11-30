@@ -205,7 +205,14 @@
     .hero-intro-clock svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
     .hero-intro-clock time { color: var(--page-text); }
     @media (max-width: 1100px) { .hero-intro { width: 34vw; } .hero-intro-line { display: none; } }
-    @media (max-width: 767px) { .hero-intro { display: none; } }
+    @media (max-width: 767px) {
+      .hero-intro { top: calc(var(--nav-h) + 14px); left: 22px; right: 22px; width: auto; }
+      .hero-intro-top { margin-bottom: 10px; }
+      .hero-intro-clock { font-size: 11px; }
+      .hero-intro-hello { margin-bottom: 4px; font-size: 13px; }
+      .hero-intro-role { margin: 0; font-size: clamp(21px, 6.4vw, 28px); }
+    }
+    @media (max-width: 767px) and (max-height: 620px) { .hero-intro { display: none; } }
     /* Short laptop screens: tighten the intro so it stays clear of the circuit around the name. */
     @media (min-width: 768px) and (max-height: 820px) { .hero-intro { top: calc(var(--nav-h) + 10px); } .hero-intro-top { margin-bottom: 12px; } .hero-intro-hello { margin-bottom: 6px; } .hero-intro-role { font-size: clamp(24px,2.3vw,34px); margin-bottom: 0; } .hero-intro-line { display: none; } }
     @media (min-width: 768px) and (max-height: 600px) { .hero-intro { display: none; } }
@@ -794,8 +801,11 @@
       .hero-stage { height: 100svh; min-height: 100svh; overflow: hidden; padding-top: 0; }
       .hero-stage::before { background: linear-gradient(90deg,transparent 6%,rgba(77,163,255,.11) 6.2%,transparent 6.4% 93.5%,rgba(77,163,255,.1) 93.7%,transparent 94%); }
       .hero-name { top: 42%; font-size: clamp(48px, 15.5vw, 112px); }
-      .character { top: 0; width: 100vw; height: 100svh; max-height: none; }
-      .character .avatar-image, .character .avatar-video-canvas, .character .hero-still { object-fit: cover; object-position: center center; }
+      /* The walk on phones: a portrait stage (the phone video's own 768:1080 frame) anchored to the bottom and sized so
+         the figure stays inside the screen from the first step to the last, with room above for the intro. */
+      #view-main .character { top: auto; bottom: 0; width: auto; height: min(76svh, 158vw); aspect-ratio: 768 / 1080; }
+      #view-main .character :is(.avatar-image, .avatar-video-canvas, .hero-still) { object-fit: cover; object-position: center bottom; }
+      .page-wrap { width: min(100% - 44px, 620px); }
       .hero-cta { display: none; }
       .chat-panel { padding: 12px; }
       .mobile-story { display: grid; gap: 13px; width: min(100% - 30px,560px); margin: 34px auto 0; padding-bottom: 28px; }
@@ -856,7 +866,7 @@
       .site-footer { flex-direction: column; }
     }
     @media (max-width: 430px) {
-      .page-wrap { width: calc(100% - 30px); }
+      .page-wrap { width: calc(100% - 44px); }
       .hero-stage { min-height: 100svh; }
       .chat-tools { gap: 5px; }.chat-suggestions { max-width: 41%; gap: 4px; }.suggestion { padding: 5px 6px; font-size: 8px; }
       .chat-input { font-size: 10px; }.chat-send { width: 31px; }
@@ -1911,7 +1921,7 @@
       }
     };
     const CONFIG = {
-      assets: { finalFrame: "assets/haniel-stop-hq.webp", staticFront: "assets/haniel-stop-hq.webp", walkVideo: "assets/haniel-walk-hd.mp4", walkDuration: 5000, left: "", right: "" }
+      assets: { finalFrame: "assets/haniel-stop-hq.webp", staticFront: "assets/haniel-stop-hq.webp", walkVideo: "assets/haniel-walk-hd.mp4", walkVideoMobile: "assets/haniel-walk-mobile.mp4", walkDuration: 5000, left: "", right: "" }
     };
 
     (() => {
@@ -2627,7 +2637,12 @@
         if (preparedHeroVideo || !CONFIG.assets.walkVideo) return preparedHeroVideo;
         const video = document.createElement("video");
         video.className = "avatar-video-source";
-        video.src = CONFIG.assets.walkVideo;
+        // Phones get a portrait crop of the centre (a third of the download, no watermark in frame);
+        // larger screens get the full 1440p walk.
+        const phoneCut = !!CONFIG.assets.walkVideoMobile && window.matchMedia("(max-width: 767px)").matches;
+        video.src = phoneCut ? CONFIG.assets.walkVideoMobile : CONFIG.assets.walkVideo;
+        video.dataset.watermark = phoneCut ? "none" : "corner";
+        document.documentElement.classList.toggle("walk-portrait", phoneCut);
         video.muted = true;
         video.playsInline = true;
         video.preload = "auto";
@@ -2667,7 +2682,7 @@
           #else
           precision mediump float;
           #endif
-          uniform sampler2D uVideo; uniform vec2 uTexel; varying vec2 vUv;
+          uniform sampler2D uVideo; uniform vec2 uTexel; uniform vec4 uMask; varying vec2 vUv;
           float matte(vec2 uv){vec3 c=texture2D(uVideo,uv).rgb;return 1.0-smoothstep(0.035,0.13,c.g-max(c.r,c.b));}
           vec3 cubic(vec2 uv){
             vec2 p=uv/uTexel-0.5; vec2 f=fract(p); vec2 tc=floor(p)+0.5;
@@ -2690,7 +2705,7 @@
             a=smoothstep(0.15,0.95,min(a,a*0.5+n*0.5));
             rgb.g=min(rgb.g,max(rgb.r,rgb.b)*1.02);
             float imageY=1.0-vUv.y;
-            if(vUv.x>0.87&&vUv.x<0.945&&imageY>0.745&&imageY<0.875)a=0.0;
+            if(vUv.x>uMask.x&&vUv.x<uMask.y&&imageY>uMask.z&&imageY<uMask.w)a=0.0;
             gl_FragColor=vec4(rgb*a,a);
           }`;
         const compile = (type, source) => {
@@ -2731,6 +2746,8 @@
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform1i(gl.getUniformLocation(program, "uVideo"), 0);
         gl.uniform2f(gl.getUniformLocation(program, "uTexel"), 1 / video.videoWidth, 1 / video.videoHeight);
+        const mask = video.dataset.watermark === "none" ? [2, 2, 2, 2] : [.87, .945, .745, .875];
+        gl.uniform4f(gl.getUniformLocation(program, "uMask"), ...mask);
         gl.disable(gl.BLEND);
         let renderedFirstFrame = false;
         let framePending = false;
@@ -2771,25 +2788,38 @@
         canvas.setAttribute("aria-hidden", "true");
         image.after(canvas);
         character.append(video);
+        // The standing pose is the walk's last frame: keep it hidden so the walk is never preceded by its own ending.
+        image.style.opacity = "0";
         // Any failure (no decoder, no WebGL or 2D keying, autoplay refused, or no first frame in time)
-        // settles on the still of the final frame, never an empty stage.
+        // settles on the still of the final frame, never an empty stage. A slow connection that is still downloading
+        // gets more time: the still stands in after a few seconds and the walk takes over as soon as it can play.
         let firstFrameShown = false, settled = false;
+        const startedAt = performance.now();
+        let watchdog = 0;
         const fallback = () => {
           if (firstFrameShown || settled) return;
           settled = true;
           heroVideoFailed = true;
-          window.clearTimeout(watchdog);
+          window.clearTimeout(watchdog); window.clearTimeout(placeholder);
           video.pause();
           showHeroStill();
         };
+        const armWatchdog = () => {
+          window.clearTimeout(watchdog);
+          const left = 16000 - (performance.now() - startedAt);
+          watchdog = window.setTimeout(fallback, Math.max(0, Math.min(5000, left)));
+        };
+        const onProgress = () => { if (!firstFrameShown && !settled) armWatchdog(); };
+        const placeholder = window.setTimeout(() => { if (!firstFrameShown && !settled) character.classList.add("show-still"); }, 3500);
         const onFirstFrame = activeCanvas => {
           if (settled) { activeCanvas.style.opacity = "0"; return; }
           firstFrameShown = true;
-          window.clearTimeout(watchdog);
-          image.style.opacity = "0";
+          window.clearTimeout(watchdog); window.clearTimeout(placeholder);
+          video.removeEventListener("progress", onProgress);
           character.classList.remove("show-still");
         };
-        const watchdog = window.setTimeout(fallback, 5000);
+        armWatchdog();
+        video.addEventListener("progress", onProgress);
         video.addEventListener("error", fallback, { once: true });
         if (heroVideoFailed || video.error) { fallback(); return; }
         const initializeVideo = async () => {
@@ -2842,7 +2872,8 @@
         if (!ctx) return false;
         const w = canvas.width, h = canvas.height;
         const matte = new Float32Array(w * h);
-        const mx0 = Math.floor(w * .87), mx1 = Math.ceil(w * .945), my0 = Math.floor(h * .745), my1 = Math.ceil(h * .875);
+        const noMark = video.dataset.watermark === "none";
+        const mx0 = noMark ? -1 : Math.floor(w * .87), mx1 = noMark ? -1 : Math.ceil(w * .945), my0 = noMark ? -1 : Math.floor(h * .745), my1 = noMark ? -1 : Math.ceil(h * .875);
         const smooth = (e0, e1, x) => { let t = (x - e0) / (e1 - e0); t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); };
         let renderedFirstFrame = false, framePending = false;
         const render = () => {
@@ -3032,7 +3063,8 @@
         document.querySelectorAll("#view-main .character").forEach(character => {
           character.querySelectorAll(".avatar-image").forEach(image => image.style.opacity = "0");
           const front = character.querySelector(".pose-front");
-          if (front?.dataset.available === "true") front.style.opacity = "1";
+          // Once the walk has run, its canvas (or the still) holds the final pose; don't stack the standing image on it.
+          if (front?.dataset.available === "true" && !heroWalkStarted) front.style.opacity = "1";
           character.querySelectorAll(".pose-current").forEach(image => image.classList.remove("pose-current"));
           if (front) front.classList.add("pose-current");
         });
